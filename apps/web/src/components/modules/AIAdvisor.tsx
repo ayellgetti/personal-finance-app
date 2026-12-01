@@ -24,7 +24,6 @@ export function AIAdvisor({ onAction }: { onAction?: (action: TipAction) => void
               <Sparkles className="h-7 w-7" />
             </div>
             <div>
-              <h2 className="font-display text-2xl font-bold">AI Financial Advisor</h2>
               <p className="text-sm text-primary-foreground/80">
                 Your plan, based on the numbers you entered. General guidance, not regulated investment advice.
               </p>
