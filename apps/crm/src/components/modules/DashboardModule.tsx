@@ -2,7 +2,14 @@ import { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ModulePage, ModuleStatus } from "@/components/modules/shared";
-import { CONTACT_TYPE_LABELS, TASK_STATUS_LABELS, formatDate, formatMoney } from "@/lib/crm/display";
+import {
+  CONTACT_TYPE_LABELS,
+  TASK_STATUS_LABELS,
+  balanceClass,
+  formatDate,
+  formatMoney,
+  paymentTypeClass,
+} from "@/lib/crm/display";
 import { useCrm } from "@/lib/crm/store";
 import { CRM_CONTACT_TYPES, CRM_PERMISSIONS, CRM_TASK_STATUSES } from "@/types/crm";
 
@@ -111,15 +118,20 @@ export function DashboardModule({
             <CardContent className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-sm text-muted-foreground">Income</p>
-                <p className="text-2xl font-semibold">{formatMoney(snapshot.paymentsIncomeThisMonth)}</p>
+                <p className={cn("text-2xl font-semibold", paymentTypeClass("INCOME"))}>{formatMoney(snapshot.paymentsIncomeThisMonth)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Expense</p>
-                <p className="text-2xl font-semibold">{formatMoney(snapshot.paymentsExpenseThisMonth)}</p>
+                <p className={cn("text-2xl font-semibold", paymentTypeClass("EXPENSE"))}>{formatMoney(snapshot.paymentsExpenseThisMonth)}</p>
               </div>
               <div className="col-span-2">
                 <p className="text-sm text-muted-foreground">Balance</p>
-                <p className="text-2xl font-semibold">
+                <p
+                  className={cn(
+                    "text-2xl font-semibold",
+                    balanceClass(snapshot.paymentsIncomeThisMonth - snapshot.paymentsExpenseThisMonth),
+                  )}
+                >
                   {formatMoney(snapshot.paymentsIncomeThisMonth - snapshot.paymentsExpenseThisMonth)}
                 </p>
               </div>

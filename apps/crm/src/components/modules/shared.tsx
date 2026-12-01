@@ -730,47 +730,44 @@ export function RemoveAction({
 
 // ─── StatusBadge ──────────────────────────────────────────────────────────────
 
-const STATUS_STYLES: Record<string, string> = {
-  new: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
-  contacted: "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
-  qualified: "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300",
-  discussion: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  quotation_sent: "bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300",
-  negotiation: "bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-950 dark:text-fuchsia-300",
-  schedule_meeting: "bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300",
-  closed: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  booked: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  lead: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
-  client: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  vendor: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  employee: "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
-  active: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  inactive: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
-  INCOME: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  EXPENSE: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
-  paid: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  pending: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  failed: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300",
-  scheduled: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  sending: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
-  sent: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  cancelled: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
-  refunded: "bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
-  todo: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
-  in_progress: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  in_review: "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
-  done: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
-  morning: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
-  evening: "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300",
-  full_day: "bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300",
+// Same rule as CRM Mobile: live work is solid primary, money and bookings use
+// green/red tints, everything else is the quiet secondary badge.
+const PRIMARY_STATUSES = new Set([
+  "new",
+  "contacted",
+  "qualified",
+  "discussion",
+  "quotation_sent",
+  "negotiation",
+  "schedule_meeting",
+  "paid",
+  "active",
+  "in_progress",
+]);
+const POSITIVE_TINT = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+const NEGATIVE_TINT = "bg-rose-500/15 text-rose-700 dark:text-rose-300";
+const TINTED_STATUSES: Record<string, string> = {
+  booked: POSITIVE_TINT,
+  client: POSITIVE_TINT,
+  done: POSITIVE_TINT,
+  sent: POSITIVE_TINT,
+  INCOME: POSITIVE_TINT,
+  EXPENSE: NEGATIVE_TINT,
+  failed: NEGATIVE_TINT,
+  inactive: NEGATIVE_TINT,
 };
+
+function statusBadgeClass(status: string): string {
+  if (PRIMARY_STATUSES.has(status)) return "bg-primary text-primary-foreground";
+  return TINTED_STATUSES[status] ?? "bg-secondary text-secondary-foreground";
+}
 
 export function StatusBadge({ status, label }: { status: string; label: string }) {
   return (
     <span
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
-        STATUS_STYLES[status] ?? "bg-muted text-muted-foreground",
+        statusBadgeClass(status),
       )}
     >
       {label}

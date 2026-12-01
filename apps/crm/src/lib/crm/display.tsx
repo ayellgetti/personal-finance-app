@@ -221,8 +221,16 @@ export function personLine(name: string | null | undefined, mobile: string | nul
   return [name?.trim(), mobile?.trim()].filter(Boolean).join(" · ") || "—";
 }
 
+/** Income is green; expense is red (same as CRM Mobile). */
 export function paymentTypeClass(type: CrmPaymentType): string {
-  return type === "INCOME" ? "text-emerald-700" : "text-red-700";
+  return type === "EXPENSE" ? "text-rose-700 dark:text-rose-300" : "text-emerald-700 dark:text-emerald-300";
+}
+
+/** A surplus is green, a deficit is red, and zero stays neutral. */
+export function balanceClass(amount: number): string {
+  if (amount > 0) return paymentTypeClass("INCOME");
+  if (amount < 0) return paymentTypeClass("EXPENSE");
+  return "text-foreground";
 }
 
 export function isoToLocalInput(iso: string | null | undefined): string {

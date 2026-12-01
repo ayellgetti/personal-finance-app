@@ -222,7 +222,7 @@ export function ClientsModule({
           return {
             id: client.id,
             label: isStart ? `${formatTime(dates.startsAt)} ${client.billingName}` : client.billingName,
-            className: "bg-emerald-100 text-emerald-900",
+            className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
           };
         });
       if (chips.length > 0) grouped.set(key, chips);

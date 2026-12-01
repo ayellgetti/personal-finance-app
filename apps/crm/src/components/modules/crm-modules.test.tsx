@@ -821,7 +821,7 @@ describe("CRM modules", () => {
     renderCrm(<CalendarModule onOpenContact={() => undefined} onOpenPayments={() => undefined} />);
 
     const booking = await screen.findByRole("button", { name: "Wedding booking · Evening" });
-    expect(booking).toHaveClass("bg-emerald-100");
+    expect(booking).toHaveClass("bg-emerald-500/15");
   });
 
   it("shows scheduled follow-ups on the calendar and opens the lead history", async () => {
@@ -871,7 +871,7 @@ describe("CRM modules", () => {
       expect(document.querySelector('[aria-busy="true"]')).toBeNull();
     });
     const followUp = screen.getByRole("button", { name: "Follow-up: Wedding hall" });
-    expect(followUp).toHaveClass("bg-amber-100");
+    expect(followUp).toHaveClass("bg-amber-500/20");
 
     fireEvent.click(followUp);
 

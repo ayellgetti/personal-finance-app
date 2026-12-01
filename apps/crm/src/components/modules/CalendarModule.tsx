@@ -53,9 +53,9 @@ const KIND_LABELS: Record<CrmCalendarItem["kind"], string> = {
 
 const KIND_CHIP_CLASSES: Record<CrmCalendarItem["kind"], string> = {
   task: "bg-primary/10",
-  event: "bg-sky-100 text-sky-900",
-  booking: "bg-emerald-100 text-emerald-900",
-  followup: "bg-amber-100 text-amber-900",
+  event: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+  booking: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  followup: "bg-amber-500/20 text-amber-700 dark:text-amber-300",
 };
 
 export type CalendarCreateTarget = "enquiries" | "followUps" | "clients" | "payments" | "tasks";

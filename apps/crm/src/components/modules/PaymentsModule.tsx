@@ -268,7 +268,7 @@ export function PaymentsModule({
         id: payment.id,
         label: `${formatTime(payment.paidAt)} ${formatMoney(payment.amount, payment.currency)} ${payeeName(payment)}`,
         className:
-          payment.type === "EXPENSE" ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-900",
+          payment.type === "EXPENSE" ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
       });
       grouped.set(key, chips);
     }

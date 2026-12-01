@@ -270,7 +270,7 @@ function ReminderCalendarView({
                   <button
                     key={item.id}
                     type="button"
-                    className="block w-full truncate rounded-md bg-sky-100 px-1 py-0.5 text-left text-[10px] leading-tight text-sky-900 sm:px-1.5 sm:py-1 sm:text-xs"
+                    className="block w-full truncate rounded-md bg-sky-500/15 px-1 py-0.5 text-left text-[10px] leading-tight text-sky-700 dark:text-sky-300 sm:px-1.5 sm:py-1 sm:text-xs"
                     onClick={(event) => {
                       event.stopPropagation();
                       onOpen(item);
