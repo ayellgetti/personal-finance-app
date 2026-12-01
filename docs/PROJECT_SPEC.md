@@ -157,6 +157,8 @@ The mobile app covers every authenticated CRM module; only the public banquet/tr
 
 The CRM Mobile month calendar changes month with a horizontal swipe and opens a month/year picker when its heading is tapped. Arrow controls remain available.
 
+CRM Mobile shares the desktop CRM's color tokens (the first 135 lines of `src/index.css` are identical in `apps/crm` and `apps/mobile`), with Inter for all text and flat, lightly rounded cards. The header holds square menu and create buttons, the notification bell, and a soft profile circle. The active bottom tab and drawer row are a soft tinted fill; the drawer groups items under plain-case labels.
+
 Freedom Planner Mobile (`apps/mobile-fp`) uses the same tablet-width ceiling. It stores separate `fp-access-token`,
 `fp-refresh-token`, and `fp-user` keys. Bottom tabs are Home, My Plan, Wealth,
 Goals, and Advisor, with Profile in the header; secondary tools are in the drawer.
@@ -164,6 +166,8 @@ Home uses `/api/planner/report`, while income/expenses, loans, investments,
 insurance, and goals use their existing API CRUD routes. It has no CRM session
 gate or permission catalog and does not duplicate server-backed finance entities
 in localStorage.
+
+Freedom Planner Mobile follows the desktop Freedom Planner styling: the green theme, Inter for all text, flat lightly rounded cards, square menu and create buttons, a soft profile circle, and a soft tinted active tab and drawer row. Auth screens keep their earlier styling.
 
 Both product SPAs ship a web app manifest and service worker (UI shell only). Chrome/Edge can **Install** them as standalone windows; iOS uses Share → Add to Home Screen (no `beforeinstallprompt`). Verify locally with `pnpm --filter web build` / `pnpm --filter crm build` then `preview` on localhost, or on the HTTPS production hosts. Do not cache JWT `/api` responses in the service worker.
 

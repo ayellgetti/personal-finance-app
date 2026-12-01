@@ -382,6 +382,16 @@ Decisions: green stays as the Freedom Planner brand (`apps/mobile-fp` uses the s
 
 **Validate (2026-12-02):** `apps/web` `tsc --noEmit` — exit 0. ESLint on the changed files — clean (the workspace `pnpm --filter web lint` already reported 13 errors and 19 warnings before this change). `pnpm --filter web test` — 43 files, 188 tests, all passing. The Income page and the Quick Income Entry popup were checked at 1440px in a browser; dark mode and the other five popups were not checked by eye.
 
+### Phase B11 — Freedom Planner Mobile layout refresh
+
+**Status: COMPLETED** (frontend only, `apps/mobile-fp`; no API, Prisma, OpenAPI, envelope, or dependency changes)
+
+Applied the Phase B10 desktop refresh to the phone app, keeping its green theme. Inter is used for all text, the radius is smaller, shadows are flat, and the glow is gone. The header has square menu and create buttons and a soft profile circle that gains a ring on Profile. The active bottom tab and drawer row are a soft tinted fill instead of a solid glowing pill. The Create sheet has flatter rows with smaller icons. Dialogs and sheets use a lighter blurred overlay; dialogs use the card background and a larger close button. Home, My Plan, Wealth, Goals, and the secondary pages use the smaller card radius without shadows. The drawer header reserves room on the right so the larger close button no longer overlaps the "Freedom Planner Mobile" title.
+
+Decisions: sign-in, sign-up, and forgot-password screens are unchanged, as on desktop.
+
+**Validate (2026-12-02):** `apps/mobile-fp` `tsc --noEmit` — exit 0. `pnpm --filter mobile-fp lint` — 0 errors, 9 warnings. `pnpm --filter mobile-fp test` — 8 files, 21 tests, all passing. Home, the drawer, and the Create sheet were checked at 375×812 in a browser; dark mode was not checked by eye.
+
 # Track C — Engineering platform (optional)
 
 **Status: NOT STARTED** (entire track)
@@ -579,6 +589,16 @@ Restyled the desktop CRM: the same green color tokens as CRM Mobile (`apps/mobil
 Decisions: no bulk-delete endpoint (one request per checked row is enough for page-sized selections), native checkboxes instead of a new Radix dependency, and no global search, sidebar collapse, or dashboard trend percentages, because the CRM has no data behind them. Users and Roles have no row delete in the API, and Communications and Calendar keep their own toolbars.
 
 **Validate (2026-12-02):** `pnpm --filter crm typecheck` — exit 0. `pnpm --filter crm lint` — 0 errors, 45 warnings (all `react-refresh/only-export-components`). `pnpm --filter crm test` — 19 files, 91 tests, all passing. The refreshed screens were not visually verified in an automated browser.
+
+### Phase D13 — CRM Mobile layout refresh
+
+**Status: COMPLETED** (frontend only, `apps/mobile`; no API, Prisma, OpenAPI, envelope, or dependency changes)
+
+Applied the Phase D12 desktop refresh to the phone app. The theme tokens and font import (the first 135 lines of `src/index.css`) are copied from `apps/crm`, so both CRM apps share one green theme with a smaller radius and flat shadows, and Inter for all text. The header has square menu and create buttons beside the notification bell and a soft profile circle that gains a ring on Profile. The active bottom tab and drawer row are a soft tinted fill instead of a solid glowing pill; disabled tabs and the pending badge are unchanged. The drawer has a bordered brand row and plain-case group labels. The Create sheet has flatter rows with smaller icons. Dialogs use a lighter blurred overlay, the card background, and a larger close button; sheets keep their existing round close button.
+
+Decisions: the desktop CRM was first restyled in indigo and later moved to this green theme (commit `81e5a43a`); keep the token blocks in `apps/crm` and `apps/mobile` identical when either changes.
+
+**Validate (2026-12-02):** `apps/mobile` `tsc --noEmit` — exit 0. `pnpm --filter mobile lint` — 0 errors, 6 warnings. `pnpm --filter mobile test` — 39 files, 135 tests, all passing. The dashboard, drawer, and Create sheet were checked at 375×812 in a browser; dark mode was not checked by eye.
 
 ### Phase W1 — Website overhaul
 
