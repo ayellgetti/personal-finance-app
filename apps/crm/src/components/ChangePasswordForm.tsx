@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/auth/store";
 
 const EMPTY = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
-/** Used on the Profile page and in the account menu's Change password dialog. */
+/** Form inside the account menu's Change password dialog. */
 export function ChangePasswordForm({ idPrefix, onDone }: { idPrefix: string; onDone?: () => void }) {
   const { updateAccount } = useAuth();
   const [password, setPassword] = useState(EMPTY);

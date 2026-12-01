@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth/store";
-import { ChangePasswordForm } from "@/components/ChangePasswordForm";
 import { Field, ModulePage } from "@/components/modules/shared";
 import { useCrm } from "@/lib/crm/store";
 import { toast } from "sonner";
@@ -144,17 +143,6 @@ export function ProfileModule() {
                 </Button>
               </div>
             </form>
-          </CardContent>
-        </Card>
-
-        {/* Change password */}
-        <Card className="rounded-xl">
-          <CardHeader>
-            <CardTitle>Change password</CardTitle>
-            <CardDescription>Set a new password for your account</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ChangePasswordForm idPrefix="profile" />
           </CardContent>
         </Card>
       </div>
