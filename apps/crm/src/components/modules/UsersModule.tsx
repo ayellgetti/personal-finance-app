@@ -218,7 +218,6 @@ export function UsersModule() {
 
   return (
     <ModulePage
-      crumb="Users"
       view={view}
       onViewChange={(next) => setView(next as ViewMode)}
       actions={
@@ -241,7 +240,7 @@ export function UsersModule() {
         {view === "card" ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {crm.users.items.map((user) => (
-              <Card key={user.id} className="rounded-2xl shadow-[var(--shadow-card)]">
+              <Card key={user.id} className="rounded-xl">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-base leading-snug">
                     {user.firstName} {user.lastName}

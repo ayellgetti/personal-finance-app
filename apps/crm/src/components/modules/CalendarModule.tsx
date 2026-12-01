@@ -295,7 +295,6 @@ export function CalendarModule({
 
   return (
     <ModulePage
-      crumb="Calendar"
       view={view}
       onViewChange={(next) => changeView(next as CalendarView)}
       viewOptions={VIEW_OPTIONS}

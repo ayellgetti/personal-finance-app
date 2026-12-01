@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { cn } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ModulePage, ModuleStatus } from "@/components/modules/shared";
 import { CONTACT_TYPE_LABELS, TASK_STATUS_LABELS, formatDate, formatMoney } from "@/lib/crm/display";
@@ -21,7 +22,7 @@ export function DashboardModule({
   const snapshot = dashboard.data;
 
   return (
-    <ModulePage crumb="Dashboard">
+    <ModulePage>
       <ModuleStatus
         sessionReady={sessionReady}
         allowed={allowed}
@@ -32,29 +33,38 @@ export function DashboardModule({
         onRetry={() => void loadDashboard()}
       >
       {snapshot ? (
+        <div className="space-y-6">
+        <div className="grid overflow-hidden rounded-xl border bg-card sm:grid-cols-2 xl:grid-cols-4">
+          <StatTile label="Leads generated today" hint="New enquiries created today" value={snapshot.leadsGeneratedToday} />
+          <button
+            type="button"
+            aria-label="Follow-ups for today"
+            className="text-left transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            onClick={() => onOpenFollowUps?.("today")}
+          >
+            <StatTile label="Follow-ups for today" hint="Open enquiries due for follow-up today" value={snapshot.followUpsToday} />
+          </button>
+          <StatTile
+            label="Overdue follow-ups"
+            hint="Open enquiries past next follow-up date"
+            value={snapshot.overdueFollowUps}
+            tone={snapshot.overdueFollowUps > 0 ? "danger" : undefined}
+          />
+          <StatTile label="Customer due dates" hint="Open enquiries due today" value={snapshot.customerDueToday} />
+        </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <Card className="rounded-2xl shadow-[var(--shadow-card)]">
+          <Card className="rounded-xl">
             <CardHeader>
-              <CardTitle>Leads generated today</CardTitle>
-              <CardDescription>New enquiries created today</CardDescription>
+              <CardTitle>Due today</CardTitle>
+              <CardDescription>Customer due dates on open enquiries</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="font-display text-3xl font-bold">{snapshot.leadsGeneratedToday}</p>
-            </CardContent>
-          </Card>
-          <Card className="rounded-2xl shadow-[var(--shadow-card)]">
-            <CardHeader>
-              <CardTitle>Customer due dates</CardTitle>
-              <CardDescription>Open enquiries due today</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <p className="font-display text-3xl font-bold">{snapshot.customerDueToday}</p>
               {snapshot.customerDueItems.length ? (
-                <ul className="space-y-1 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm">
                   {snapshot.customerDueItems.slice(0, 4).map((item) => (
                     <li key={item.id} className="flex justify-between gap-2">
                       <span className="truncate">{item.title}</span>
-                      <span>{formatDate(item.dueDate)}</span>
+                      <span className="text-muted-foreground">{formatDate(item.dueDate)}</span>
                     </li>
                   ))}
                 </ul>
@@ -63,30 +73,7 @@ export function DashboardModule({
               )}
             </CardContent>
           </Card>
-          <Card className="rounded-2xl shadow-[var(--shadow-card)]">
-            <CardHeader>
-              <CardTitle>Overdue follow-ups</CardTitle>
-              <CardDescription>Open enquiries past next follow-up date</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="font-display text-3xl font-bold">{snapshot.overdueFollowUps}</p>
-            </CardContent>
-          </Card>
-          <button
-            type="button"
-            aria-label="Follow-ups for today"
-            className="cursor-pointer rounded-2xl border bg-card text-left text-card-foreground shadow-[var(--shadow-card)] hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => onOpenFollowUps?.("today")}
-          >
-            <span className="flex flex-col space-y-1.5 p-6">
-              <span className="text-2xl font-semibold leading-none tracking-tight">Follow-ups for today</span>
-              <span className="text-sm text-muted-foreground">Open enquiries due for follow-up today</span>
-            </span>
-            <span className="block p-6 pt-0">
-              <span className="font-display text-3xl font-bold">{snapshot.followUpsToday}</span>
-            </span>
-          </button>
-          <Card className="rounded-2xl shadow-[var(--shadow-card)]">
+          <Card className="rounded-xl">
             <CardHeader>
               <CardTitle>Open enquiries</CardTitle>
               <CardDescription>Cases that are not closed</CardDescription>
@@ -102,7 +89,7 @@ export function DashboardModule({
               </p>
             </CardContent>
           </Card>
-          <Card className="rounded-2xl shadow-[var(--shadow-card)]">
+          <Card className="rounded-xl">
             <CardHeader>
               <CardTitle>Contacts by type</CardTitle>
               <CardDescription>Active parties in the CRM</CardDescription>
@@ -116,7 +103,7 @@ export function DashboardModule({
               ))}
             </CardContent>
           </Card>
-          <Card className="rounded-2xl shadow-[var(--shadow-card)]">
+          <Card className="rounded-xl">
             <CardHeader>
               <CardTitle>Transaction this month</CardTitle>
               <CardDescription>Paid income, expense, and balance in the current month</CardDescription>
@@ -124,21 +111,21 @@ export function DashboardModule({
             <CardContent className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-sm text-muted-foreground">Income</p>
-                <p className="font-display text-2xl font-bold">{formatMoney(snapshot.paymentsIncomeThisMonth)}</p>
+                <p className="text-2xl font-semibold">{formatMoney(snapshot.paymentsIncomeThisMonth)}</p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Expense</p>
-                <p className="font-display text-2xl font-bold">{formatMoney(snapshot.paymentsExpenseThisMonth)}</p>
+                <p className="text-2xl font-semibold">{formatMoney(snapshot.paymentsExpenseThisMonth)}</p>
               </div>
               <div className="col-span-2">
                 <p className="text-sm text-muted-foreground">Balance</p>
-                <p className="font-display text-2xl font-bold">
+                <p className="text-2xl font-semibold">
                   {formatMoney(snapshot.paymentsIncomeThisMonth - snapshot.paymentsExpenseThisMonth)}
                 </p>
               </div>
             </CardContent>
           </Card>
-          <Card className="rounded-2xl shadow-[var(--shadow-card)] md:col-span-2 xl:col-span-1">
+          <Card className="rounded-xl md:col-span-2 xl:col-span-1">
             <CardHeader>
               <CardTitle>Tasks by status</CardTitle>
               <CardDescription>Work on the board</CardDescription>
@@ -153,8 +140,31 @@ export function DashboardModule({
             </CardContent>
           </Card>
         </div>
+        </div>
       ) : null}
       </ModuleStatus>
     </ModulePage>
+  );
+}
+
+function StatTile({
+  label,
+  hint,
+  value,
+  tone,
+}: {
+  label: string;
+  hint: string;
+  value: number;
+  tone?: "danger";
+}) {
+  return (
+    <span className="block h-full border-b p-6 sm:border-r xl:border-b-0">
+      <span className="block text-sm font-semibold">{label}</span>
+      <span className={cn("mt-4 block text-3xl font-semibold tracking-tight", tone === "danger" && "text-danger")}>
+        {value}
+      </span>
+      <span className="mt-1 block text-xs text-muted-foreground">{hint}</span>
+    </span>
   );
 }

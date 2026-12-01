@@ -632,7 +632,7 @@ function EnquiryCards({
         <Card
           key={enquiry.id}
           className={cn(
-            "rounded-2xl shadow-[var(--shadow-card)] cursor-pointer transition-shadow hover:shadow-md",
+            "rounded-xl cursor-pointer transition-shadow hover:shadow-md",
             enquiry.status === "closed" && "opacity-70",
           )}
           onClick={() => onView(enquiry)}
@@ -754,7 +754,7 @@ function EnquiryKanban({
             <Card
               key={stage}
               className={cn(
-                "rounded-2xl shadow-[var(--shadow-card)] transition-colors",
+                "rounded-xl transition-colors",
                 isDragTarget && !draggingFromThis && "ring-2 ring-primary/40 bg-primary/5",
               )}
               onDragOver={(e) => handleDragOver(e, stage)}
@@ -1017,7 +1017,6 @@ export function EnquiriesModule({
 
   return (
     <ModulePage
-      crumb="Enquiries"
       view={view}
       onViewChange={(next) => setView(next as ViewMode)}
       viewOptions={VIEW_OPTIONS}

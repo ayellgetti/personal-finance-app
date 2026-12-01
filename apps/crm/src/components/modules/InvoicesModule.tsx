@@ -468,7 +468,6 @@ export function InvoicesModule() {
 
   return (
     <ModulePage
-      crumb="Invoices"
       toolbar={toolbar}
       actions={
         canCreate ? (

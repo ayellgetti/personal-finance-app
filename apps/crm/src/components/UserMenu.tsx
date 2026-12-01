@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BookOpen, LogOut, UserRound } from "lucide-react";
+import { BookOpen, KeyRound, LogOut, UserRound } from "lucide-react";
 import { useAuth } from "@/lib/auth/store";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ChangePasswordForm } from "@/components/ChangePasswordForm";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,6 +30,7 @@ function initials(name: string) {
 export function UserMenu({ onProfile }: { onProfile?: () => void }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [passwordOpen, setPasswordOpen] = useState(false);
 
   if (!user) return null;
 
@@ -38,11 +42,12 @@ export function UserMenu({ onProfile }: { onProfile?: () => void }) {
   };
 
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full" aria-label="Account menu">
-          <Avatar className="h-9 w-9 border border-border">
-            <AvatarFallback className="bg-primary/15 text-xs font-bold text-primary">
+        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full" aria-label="Account menu">
+          <Avatar className="h-9 w-9">
+            <AvatarFallback className="bg-secondary text-xs font-bold text-primary">
               {initials(user.name)}
             </AvatarFallback>
           </Avatar>
@@ -71,11 +76,24 @@ export function UserMenu({ onProfile }: { onProfile?: () => void }) {
             <UserRound className="mr-2 h-4 w-4" /> My profile
           </DropdownMenuItem>
         ) : null}
+        <DropdownMenuItem onSelect={() => setPasswordOpen(true)}>
+          <KeyRound className="mr-2 h-4 w-4" /> Change password
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout} className="text-danger focus:text-danger">
           <LogOut className="mr-2 h-4 w-4" /> Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    <Dialog open={passwordOpen} onOpenChange={setPasswordOpen}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Change password</DialogTitle>
+          <DialogDescription>Set a new password for your account</DialogDescription>
+        </DialogHeader>
+        <ChangePasswordForm idPrefix="menu" onDone={() => setPasswordOpen(false)} />
+      </DialogContent>
+    </Dialog>
+    </>
   );
 }

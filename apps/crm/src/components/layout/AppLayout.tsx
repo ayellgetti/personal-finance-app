@@ -1,12 +1,13 @@
 import { type ReactNode, useState } from "react";
-import { Menu, Briefcase } from "lucide-react";
+import { Menu, Briefcase, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationBell } from "@/components/layout/NotificationBell";
 import { UserMenu } from "@/components/UserMenu";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { NAV_GROUPS, visibleNavItems } from "@/components/layout/nav";
+import { NAV, NAV_GROUPS, visibleNavItems } from "@/components/layout/nav";
+import { PageHeaderContext } from "@/components/layout/page-header";
 import type { CrmViewId } from "@/types/crm";
 
 function NavList({
@@ -21,16 +22,14 @@ function NavList({
   const items = visibleNavItems(permissions);
 
   return (
-    <nav className="flex flex-col gap-6 px-3 py-4">
+    <nav className="flex flex-col divide-y divide-sidebar-border px-4">
       {NAV_GROUPS.map((group) => {
         const groupItems = items.filter((item) => item.group === group);
         if (!groupItems.length) return null;
         return (
-          <div key={group}>
-            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {group}
-            </p>
-            <div className="flex flex-col gap-1">
+          <div key={group} className="py-4">
+            <p className="px-2 pb-2 text-xs font-medium text-muted-foreground">{group}</p>
+            <div className="flex flex-col gap-0.5">
               {groupItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = active === item.id;
@@ -39,14 +38,15 @@ function NavList({
                     key={item.id}
                     type="button"
                     onClick={() => onSelect(item.id)}
+                    aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                      "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
                       isActive
-                        ? "bg-primary text-primary-foreground shadow-[var(--shadow-glow)]"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                        ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
+                        : "text-sidebar-foreground hover:bg-muted",
                     )}
                   >
-                    <Icon className="h-[18px] w-[18px]" />
+                    <Icon className={cn("h-[18px] w-[18px]", isActive ? "text-primary" : "text-muted-foreground")} />
                     {item.label}
                   </button>
                 );
@@ -61,14 +61,11 @@ function NavList({
 
 function Brand() {
   return (
-    <div className="flex items-center gap-3 px-5 py-5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary shadow-[var(--shadow-glow)]">
-        <Briefcase className="h-5 w-5 text-primary-foreground" />
+    <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-6">
+      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+        <Briefcase className="h-4 w-4 text-primary-foreground" />
       </div>
-      <div className="leading-tight">
-        <p className="font-display text-base font-bold">Sales CRM</p>
-        <p className="text-xs text-muted-foreground">Pipeline & collections</p>
-      </div>
+      <p className="text-lg font-bold tracking-tight text-primary">Sales CRM</p>
     </div>
   );
 }
@@ -91,6 +88,8 @@ export function AppLayout({
   children: ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const group = NAV.find((item) => item.id === active)?.group;
+  const crumbs = ["Home", ...(group ? [group] : []), title];
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -102,11 +101,11 @@ export function AppLayout({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-xl lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border bg-card/90 px-4 backdrop-blur-xl lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" className="rounded-xl lg:hidden" aria-label="Open navigation">
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-lg lg:hidden" aria-label="Open navigation">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -126,10 +125,19 @@ export function AppLayout({
                 </div>
               </SheetContent>
             </Sheet>
-            <div className="min-w-0">
-              <h1 className="truncate font-display text-xl font-bold tracking-tight md:text-2xl">{title}</h1>
-              <p className="truncate text-sm text-muted-foreground">{description}</p>
-            </div>
+            <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-2 text-sm sm:flex">
+              {crumbs.map((crumb, index) => {
+                const last = index === crumbs.length - 1;
+                return (
+                  <span key={`${index}-${crumb}`} className="flex min-w-0 items-center gap-2">
+                    {index > 0 ? <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden /> : null}
+                    <span className={cn("truncate", last ? "font-medium text-foreground" : "text-muted-foreground")}>
+                      {crumb}
+                    </span>
+                  </span>
+                );
+              })}
+            </nav>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {actions}
@@ -139,7 +147,9 @@ export function AppLayout({
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+          <PageHeaderContext.Provider value={{ title, description }}>{children}</PageHeaderContext.Provider>
+        </main>
       </div>
     </div>
   );

@@ -6,9 +6,9 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="icon"
-      className="rounded-full"
+      className="h-9 w-9 rounded-lg"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label="Toggle theme"
     >

@@ -284,7 +284,6 @@ export function CommunicationsModule() {
 
   return (
     <ModulePage
-      crumb="Communications"
       view={panel}
       onViewChange={(next) => setPanel(next as Panel)}
       viewOptions={[

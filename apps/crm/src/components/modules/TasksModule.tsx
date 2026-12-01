@@ -123,7 +123,6 @@ export function TasksModule({
 
   return (
     <ModulePage
-      crumb="Tasks"
       actions={
         crm.hasPermission(CRM_PERMISSIONS.tasksCreate) ? (
           <Button type="button" className="rounded-xl" onClick={() => openCreate()}>
@@ -145,7 +144,7 @@ export function TasksModule({
           {CRM_TASK_STATUSES.map((column) => {
             const columnTasks = crm.tasks.items.filter((task) => task.status === column);
             return (
-              <Card key={column} className="rounded-2xl shadow-[var(--shadow-card)]">
+              <Card key={column} className="rounded-xl">
                 <CardHeader>
                   <CardTitle className="text-base">
                     {TASK_STATUS_LABELS[column]} ({columnTasks.length})

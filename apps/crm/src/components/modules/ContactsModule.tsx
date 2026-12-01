@@ -149,7 +149,7 @@ function ContactCards({
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((contact) => (
-        <Card key={contact.id} className="rounded-2xl shadow-[var(--shadow-card)] transition-shadow hover:shadow-md">
+        <Card key={contact.id} className="rounded-xl transition-shadow hover:shadow-md">
           <CardHeader className="pb-3">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -288,7 +288,6 @@ export function ContactsModule({ highlightId }: { highlightId?: string | null })
 
   return (
     <ModulePage
-      crumb="Contacts"
       view={view}
       onViewChange={(v) => setView(v as ViewMode)}
       toolbar={toolbar}

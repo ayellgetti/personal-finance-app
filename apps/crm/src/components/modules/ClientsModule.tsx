@@ -323,7 +323,6 @@ export function ClientsModule({
 
   return (
     <ModulePage
-      crumb="Booked"
       view={view}
       onViewChange={(next) => setView(next as ViewMode)}
       viewOptions={VIEW_OPTIONS}
@@ -419,7 +418,7 @@ export function ClientsModule({
             {crm.clients.items.map((client) => {
               const dates = bookingDatesForClient(client, bookingsByContactId[client.contactId] ?? []);
               return (
-                <Card key={client.id} className="rounded-2xl shadow-[var(--shadow-card)]">
+                <Card key={client.id} className="rounded-xl">
                   <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-2">
                     <div className="min-w-0">
                       <CardTitle className="text-base leading-snug">

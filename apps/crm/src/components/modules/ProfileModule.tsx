@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth/store";
+import { ChangePasswordForm } from "@/components/ChangePasswordForm";
 import { Field, ModulePage } from "@/components/modules/shared";
 import { useCrm } from "@/lib/crm/store";
 import { toast } from "sonner";
@@ -32,14 +33,7 @@ export function ProfileModule() {
     lastName: user?.lastName ?? "",
   });
 
-  const [password, setPassword] = useState({
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: "",
-  });
-
   const [acctBusy, setAcctBusy] = useState(false);
-  const [pwBusy, setPwBusy] = useState(false);
 
   if (!user) return null;
 
@@ -52,27 +46,6 @@ export function ProfileModule() {
     toast.success("Account updated");
   };
 
-  const savePassword = async (e: FormEvent) => {
-    e.preventDefault();
-    if (password.newPassword !== password.confirmPassword) {
-      toast.error("Passwords do not match");
-      return;
-    }
-    if (!password.currentPassword || !password.newPassword) {
-      toast.error("Enter your current and new password");
-      return;
-    }
-    setPwBusy(true);
-    const result = await updateAccount({
-      currentPassword: password.currentPassword,
-      newPassword: password.newPassword,
-    });
-    setPwBusy(false);
-    if (result.ok === false) { toast.error(result.error); return; }
-    setPassword({ currentPassword: "", newPassword: "", confirmPassword: "" });
-    toast.success("Password updated");
-  };
-
   const handleLogout = () => {
     void logout().then(() => {
       toast.success("Signed out");
@@ -83,11 +56,11 @@ export function ProfileModule() {
   const roles = crm.me?.roles ?? [];
 
   return (
-    <ModulePage crumb="Profile">
+    <ModulePage>
       <div className="mx-auto grid max-w-3xl gap-6">
 
         {/* Identity card */}
-        <Card className="overflow-hidden rounded-2xl shadow-[var(--shadow-card)]">
+        <Card className="overflow-hidden rounded-xl">
           <div className="h-20 bg-gradient-to-r from-primary/30 via-primary/20 to-transparent" />
           <CardContent className="-mt-10 pb-6 pt-0">
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end">
@@ -129,7 +102,7 @@ export function ProfileModule() {
         </Card>
 
         {/* Account details */}
-        <Card className="rounded-2xl shadow-[var(--shadow-card)]">
+        <Card className="rounded-xl">
           <CardHeader>
             <CardTitle>Account details</CardTitle>
             <CardDescription>Update your display name</CardDescription>
@@ -175,53 +148,13 @@ export function ProfileModule() {
         </Card>
 
         {/* Change password */}
-        <Card className="rounded-2xl shadow-[var(--shadow-card)]">
+        <Card className="rounded-xl">
           <CardHeader>
             <CardTitle>Change password</CardTitle>
             <CardDescription>Set a new password for your account</CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={savePassword} className="grid gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2">
-                <Field id="profile-current-pw" label="Current password">
-                  <Input
-                    id="profile-current-pw"
-                    type="password"
-                    className="rounded-xl"
-                    value={password.currentPassword}
-                    onChange={(e) => setPassword((p) => ({ ...p, currentPassword: e.target.value }))}
-                    required
-                  />
-                </Field>
-              </div>
-              <Field id="profile-new-pw" label="New password">
-                <Input
-                  id="profile-new-pw"
-                  type="password"
-                  className="rounded-xl"
-                  value={password.newPassword}
-                  onChange={(e) => setPassword((p) => ({ ...p, newPassword: e.target.value }))}
-                  minLength={8}
-                  required
-                />
-              </Field>
-              <Field id="profile-confirm-pw" label="Confirm password">
-                <Input
-                  id="profile-confirm-pw"
-                  type="password"
-                  className="rounded-xl"
-                  value={password.confirmPassword}
-                  onChange={(e) => setPassword((p) => ({ ...p, confirmPassword: e.target.value }))}
-                  minLength={8}
-                  required
-                />
-              </Field>
-              <div className="sm:col-span-2">
-                <Button type="submit" className="rounded-xl" disabled={pwBusy}>
-                  Update password
-                </Button>
-              </div>
-            </form>
+            <ChangePasswordForm idPrefix="profile" />
           </CardContent>
         </Card>
       </div>

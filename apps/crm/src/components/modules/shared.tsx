@@ -14,7 +14,6 @@ import { Input } from "@/components/ui/input";
 import {
   CalendarDays,
   ChevronDown,
-  ChevronRight,
   Columns,
   Eye,
   History,
@@ -45,6 +44,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { usePageHeader } from "@/components/layout/page-header";
 import type { ResourceStatus } from "@/lib/crm/store";
 
 export function Field({
@@ -804,7 +804,6 @@ export const MODULE_VIEWS = {
 } satisfies Record<string, ModuleViewOption>;
 
 export function ModulePage({
-  crumb,
   actions,
   toolbar,
   view,
@@ -812,8 +811,6 @@ export function ModulePage({
   viewOptions,
   children,
 }: {
-  /** Module name shown after "Sales CRM /" */
-  crumb: string;
   /** Primary action buttons (e.g. Add contact) */
   actions?: ReactNode;
   /** Search / filter controls shown below the breadcrumb row */
@@ -827,45 +824,54 @@ export function ModulePage({
   children: ReactNode;
 }) {
   const options = viewOptions ?? [MODULE_VIEWS.table, MODULE_VIEWS.card];
+  const showViewToggle = view !== undefined && onViewChange !== undefined;
+  const header = usePageHeader();
 
   return (
-    <div className="space-y-4">
-      {/* breadcrumb + controls row */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <nav className="flex items-center gap-1" aria-label="Breadcrumb">
-          <span className="text-sm text-muted-foreground">Sales CRM</span>
-          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
-          <span className="text-sm font-semibold">{crumb}</span>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          {view !== undefined && onViewChange && (
-            <div className="flex items-center gap-0.5 rounded-lg border p-1">
-              {options.map((opt) => (
-                <Button
-                  key={opt.key}
-                  type="button"
-                  size="sm"
-                  variant={view === opt.key ? "secondary" : "ghost"}
-                  className="h-7 gap-1.5 px-2.5 text-xs"
-                  aria-label={opt.label}
-                  onClick={() => onViewChange(opt.key)}
-                >
-                  {opt.icon}
-                  <span>{opt.shortLabel}</span>
-                </Button>
-              ))}
+    <div className="space-y-6">
+      {header || actions ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {header ? (
+            <div className="min-w-0">
+              <h1 className="truncate text-2xl font-semibold tracking-tight">{header.title}</h1>
+              <p className="mt-1 text-sm text-muted-foreground">{header.description}</p>
             </div>
+          ) : (
+            <span />
           )}
-          {actions}
+          {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </div>
-      </div>
+      ) : null}
 
-      {/* filter / search toolbar */}
-      {toolbar ? <div className="flex flex-wrap items-end gap-3">{toolbar}</div> : null}
-
-      {/* content */}
-      {children}
+      {toolbar || showViewToggle ? (
+        /* list panel: filters + view toggle on top, then the table or card grid */
+        <div className="overflow-hidden rounded-xl border bg-card">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b p-4">
+            <div className="flex flex-1 flex-wrap items-end gap-3">{toolbar}</div>
+            {showViewToggle ? (
+              <div className="flex items-center gap-0.5 rounded-lg border p-1">
+                {options.map((opt) => (
+                  <Button
+                    key={opt.key}
+                    type="button"
+                    size="sm"
+                    variant={view === opt.key ? "secondary" : "ghost"}
+                    className="h-7 gap-1.5 px-2.5 text-xs"
+                    aria-label={opt.label}
+                    onClick={() => onViewChange?.(opt.key)}
+                  >
+                    {opt.icon}
+                    <span>{opt.shortLabel}</span>
+                  </Button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <div className="crm-panel-body">{children}</div>
+        </div>
+      ) : (
+        children
+      )}
     </div>
   );
 }

@@ -106,7 +106,7 @@ export function CompanyModule() {
   };
 
   return (
-    <ModulePage crumb="Company">
+    <ModulePage>
       {status === "loading" ? (
         <p className="text-sm text-muted-foreground" aria-busy="true">
           Loading company profile
@@ -114,7 +114,7 @@ export function CompanyModule() {
       ) : null}
       {status === "error" ? <p className="text-sm text-destructive">{errorMessage}</p> : null}
       {status === "ready" ? (
-        <Card className="mx-auto max-w-3xl rounded-2xl shadow-[var(--shadow-card)]">
+        <Card className="mx-auto max-w-3xl rounded-xl">
           <CardHeader>
             <CardTitle>Invoice company</CardTitle>
             <CardDescription>

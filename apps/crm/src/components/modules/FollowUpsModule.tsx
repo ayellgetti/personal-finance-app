@@ -232,7 +232,7 @@ function FollowUpCards({
           <Card
             key={item.id}
             className={cn(
-              "rounded-2xl shadow-[var(--shadow-card)]",
+              "rounded-xl",
               overdue && "border-destructive",
             )}
           >
@@ -377,7 +377,7 @@ function FollowUpTimelines({
           nextFollowupDate != null &&
           new Date(nextFollowupDate).getTime() < Date.now();
         return (
-          <Card key={enquiry.id} className={cn("rounded-2xl shadow-[var(--shadow-card)]", overdue && "border-destructive")}>
+          <Card key={enquiry.id} className={cn("rounded-xl", overdue && "border-destructive")}>
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -623,7 +623,6 @@ export function FollowUpsModule({
 
   return (
     <ModulePage
-      crumb="Follow-ups"
       view={view}
       onViewChange={(next) => setView(next as ViewMode)}
       viewOptions={VIEW_OPTIONS}

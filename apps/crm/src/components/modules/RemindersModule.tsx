@@ -168,7 +168,7 @@ function ReminderCards({
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((reminder) => (
-        <Card key={reminder.id} className="rounded-2xl shadow-[var(--shadow-card)]">
+        <Card key={reminder.id} className="rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-base leading-snug">{reminder.title}</CardTitle>
             <CardDescription>{formatDateTime(reminder.startsAt)}</CardDescription>
@@ -382,7 +382,6 @@ export function RemindersModule({
 
   return (
     <ModulePage
-      crumb="Reminders"
       view={view}
       onViewChange={(next) => setView(next as ViewMode)}
       viewOptions={VIEW_OPTIONS}
