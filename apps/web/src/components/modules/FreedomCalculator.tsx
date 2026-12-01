@@ -60,7 +60,7 @@ export function FreedomCalculator() {
             className={cn(
               "rounded-2xl border p-4 text-left transition-all",
               mode === option
-                ? "border-primary bg-primary/5 shadow-[var(--shadow-glow)]"
+                ? "border-primary bg-primary/5"
                 : "border-border bg-card hover:border-primary/40",
             )}
           >

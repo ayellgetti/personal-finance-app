@@ -151,7 +151,7 @@ export default function ForgotPassword() {
 
       <div className="relative w-full max-w-md animate-fade-in">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-primary shadow-[var(--shadow-glow)]">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-primary">
             <Gem className="h-7 w-7 text-primary-foreground" />
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight">Freedom Planner</h1>

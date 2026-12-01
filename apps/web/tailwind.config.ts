@@ -90,7 +90,6 @@ export default {
       boxShadow: {
         card: "var(--shadow-card)",
         elevated: "var(--shadow-elevated)",
-        glow: "var(--shadow-glow)",
       },
       keyframes: {
         "accordion-down": {

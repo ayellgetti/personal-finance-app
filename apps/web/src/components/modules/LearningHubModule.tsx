@@ -119,7 +119,7 @@ export function LearningHubModule() {
                 className={cn(
                   "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition",
                   active
-                    ? "border-transparent bg-primary text-primary-foreground shadow-[var(--shadow-glow)]"
+                    ? "border-transparent bg-primary text-primary-foreground"
                     : "border-border bg-card hover:bg-muted",
                 )}
               >
