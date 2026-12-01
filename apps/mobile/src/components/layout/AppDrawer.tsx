@@ -22,12 +22,12 @@ export function AppDrawer({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" className="left-[max(0px,calc(50%-24rem))] flex w-72 flex-col gap-0 overflow-hidden p-0 pt-safe">
-        <div className="flex items-center gap-3 px-5 py-5 pr-16">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary shadow-[var(--shadow-glow)]">
-            <Briefcase className="h-5 w-5 text-primary-foreground" aria-hidden />
+        <div className="flex items-center gap-3 border-b border-border px-5 py-5 pr-16">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+            <Briefcase className="h-4 w-4 text-primary-foreground" aria-hidden />
           </div>
           <div className="min-w-0 leading-tight">
-            <SheetTitle className="truncate font-display text-base font-bold">Sales CRM</SheetTitle>
+            <SheetTitle className="truncate text-base font-bold text-primary">Sales CRM</SheetTitle>
             <SheetDescription className="truncate text-xs">Pipeline & collections</SheetDescription>
           </div>
         </div>
@@ -38,7 +38,7 @@ export function AppDrawer({
             if (!groupItems.length) return null;
             return (
               <div key={group}>
-                <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{group}</p>
+                <p className="px-3 pb-2 text-xs font-medium text-muted-foreground">{group}</p>
                 <div className="flex flex-col gap-1">
                   {groupItems.map((item) => {
                     const Icon = item.icon;
@@ -50,10 +50,10 @@ export function AppDrawer({
                         onClick={() => onOpenChange(false)}
                         className={({ isActive }) =>
                           cn(
-                            "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                            "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
                             isActive
-                              ? "bg-primary text-primary-foreground shadow-[var(--shadow-glow)]"
-                              : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                              ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
+                              : "text-sidebar-foreground hover:bg-muted",
                           )
                         }
                       >
@@ -73,7 +73,7 @@ export function AppDrawer({
           <Button
             type="button"
             variant="outline"
-            className="rounded-xl"
+            className="rounded-lg"
             onClick={() => {
               onOpenChange(false);
               void logout();

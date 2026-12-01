@@ -78,9 +78,9 @@ export function QuickAddSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="rounded-t-3xl px-4 pb-safe pt-5">
+      <SheetContent side="bottom" className="rounded-t-2xl px-4 pb-safe pt-5">
         <SheetHeader className="sticky top-0 z-20 -mx-4 bg-background px-5 pb-2 pr-16 text-left">
-          <SheetTitle className="font-display text-lg">Create</SheetTitle>
+          <SheetTitle className="text-lg">Create</SheetTitle>
           <SheetDescription>Pick what you want to add.</SheetDescription>
         </SheetHeader>
 
@@ -95,9 +95,9 @@ export function QuickAddSheet({
                   onOpenChange(false);
                   navigate(action.to);
                 }}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-left transition-colors hover:bg-secondary tap-highlight-none"
+                className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:bg-muted tap-highlight-none"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <span className="min-w-0">
@@ -109,7 +109,7 @@ export function QuickAddSheet({
           })}
 
           {actions.length === 0 ? (
-            <p className="rounded-2xl border border-border bg-card px-4 py-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-xl border border-border bg-card px-4 py-6 text-center text-sm text-muted-foreground">
               Your role cannot create records.
             </p>
           ) : null}

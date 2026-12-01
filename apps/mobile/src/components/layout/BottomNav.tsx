@@ -12,7 +12,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-0 left-0 right-0 z-40 mx-auto w-full max-w-tablet border-t border-border bg-background/95 pb-safe backdrop-blur-xl"
+      className="fixed bottom-0 left-0 right-0 z-40 mx-auto w-full max-w-tablet border-t border-border bg-card/95 pb-safe backdrop-blur-xl"
     >
       <ul className="mx-auto flex w-full items-stretch justify-between gap-1 px-2 py-1.5 md:px-4">
         {TABS.map((tab) => {
@@ -20,7 +20,7 @@ export function BottomNav({
           const allowed = hasPermission(tab, permissions);
           const badge = badges[tab.to] ?? 0;
           const shell =
-            "relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-[11px] font-medium tap-highlight-none transition-colors";
+            "relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-medium tap-highlight-none transition-colors";
 
           return (
             <li key={tab.to} className="flex-1">
@@ -32,8 +32,8 @@ export function BottomNav({
                     cn(
                       shell,
                       isActive
-                        ? "bg-primary text-primary-foreground shadow-[var(--shadow-glow)]"
-                        : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                        ? "bg-secondary font-semibold text-primary"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )
                   }
                 >
