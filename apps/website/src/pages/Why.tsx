@@ -112,7 +112,7 @@ export default function Why() {
             <h2 className="font-display text-3xl font-bold">The problem</h2>
             <p className="mt-4 text-muted-foreground">{problem.intro}</p>
             <p className="mt-4 text-muted-foreground">{problem.exact}</p>
-            <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+            <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card shadow-card">
               <div className="hidden grid-cols-2 gap-4 border-b border-border bg-muted/50 px-5 py-3 text-sm font-semibold sm:grid">
                 <p>Where it lives today</p>
                 <p>What you still cannot see</p>
@@ -138,7 +138,7 @@ export default function Why() {
             <p className="mt-4 text-muted-foreground">{objective.lead}</p>
             <ol className="mt-8 grid gap-5 sm:grid-cols-3">
               {objective.steps.map((step, index) => (
-                <li key={step.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                <li key={step.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                   <p className="font-display text-sm font-bold text-primary">{`0${index + 1}`}</p>
                   <h3 className="mt-2 font-display text-lg font-semibold">{step.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
@@ -156,7 +156,7 @@ export default function Why() {
             <p className="mt-4 text-muted-foreground">{today.lead}</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {today.surfaces.map((surface) => (
-                <article key={surface.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                <article key={surface.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                   <h3 className="font-display text-lg font-semibold">{surface.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{surface.body}</p>
                 </article>
@@ -170,7 +170,7 @@ export default function Why() {
             <p className="mt-4 text-muted-foreground">{trust.lead}</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {trust.points.map((point) => (
-                <article key={point.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                <article key={point.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                   <h3 className="font-display text-lg font-semibold">{point.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{point.body}</p>
                 </article>

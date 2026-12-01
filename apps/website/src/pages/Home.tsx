@@ -235,7 +235,7 @@ export default function Home() {
               Defaults that fit India: rupees, 6% inflation, retirement age 60. Adjust them to your household.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/15 bg-white/10 p-6 text-emerald-50 shadow-elevated backdrop-blur">
+          <div className="rounded-xl border border-white/15 bg-white/10 p-6 text-emerald-50 shadow-elevated backdrop-blur">
             <p className="text-sm font-medium text-emerald-200">Illustrative monthly snapshot</p>
             <p className="mt-1 text-xs text-emerald-100/70">
               Sample household — not live data. Your dashboard uses your own entries.
@@ -321,7 +321,7 @@ export default function Home() {
         </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {pillars.map((pillar) => (
-            <article key={pillar.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+            <article key={pillar.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
               <pillar.icon className="h-6 w-6 text-primary" aria-hidden />
               <h3 className="mt-4 font-display text-lg font-semibold">{pillar.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{pillar.body}</p>
@@ -340,7 +340,7 @@ export default function Home() {
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {goals.map((goal) => (
-              <article key={goal.title} className="rounded-2xl bg-card p-6 shadow-card">
+              <article key={goal.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                 <goal.icon className="h-6 w-6 text-primary" aria-hidden />
                 <h3 className="mt-4 font-display text-lg font-semibold">{goal.title}</h3>
                 <p className="mt-1 text-sm font-medium text-primary">{goal.target}</p>
@@ -348,7 +348,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <div className="mt-10 rounded-2xl border border-border bg-card p-6 shadow-card md:flex md:items-center md:justify-between md:gap-8">
+          <div className="mt-10 rounded-xl border border-border bg-card p-6 shadow-card md:flex md:items-center md:justify-between md:gap-8">
             <div>
               <h3 className="font-display text-xl font-semibold">Illustrative pair of targets</h3>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
@@ -384,7 +384,7 @@ export default function Home() {
         </p>
         <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
-            <li key={step.n} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+            <li key={step.n} className="rounded-xl border border-border bg-card p-6 shadow-card">
               <p className="font-display text-sm font-bold text-primary">{step.n}</p>
               <h3 className="mt-2 font-display text-xl font-semibold">{step.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
@@ -401,7 +401,7 @@ export default function Home() {
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <article key={feature.title} className="rounded-2xl bg-card p-6 shadow-card">
+              <article key={feature.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                 <feature.icon className="h-6 w-6 text-primary" aria-hidden />
                 <h3 className="mt-4 font-display text-lg font-semibold">{feature.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{feature.body}</p>
@@ -419,7 +419,7 @@ export default function Home() {
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => (
-            <article key={tool.name} className="rounded-2xl border border-border p-5">
+            <article key={tool.name} className="rounded-xl border border-border p-5">
               <h3 className="font-display font-semibold">{tool.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{tool.blurb}</p>
             </article>

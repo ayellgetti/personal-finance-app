@@ -36,12 +36,13 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-20 border-b border-border/80 bg-background/90 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+      <div className="container flex h-16 items-center justify-between gap-2 sm:gap-4">
+        <Link to="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-base font-bold tracking-tight sm:text-lg">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Gem className="h-4 w-4" aria-hidden />
           </span>
-          Freedom Planner
+          {/* Visually hidden under 360px so the header fits one row; still the link's accessible name. */}
+          <span className="max-[359px]:sr-only">Freedom Planner</span>
         </Link>
         <nav
           aria-label="Main"
@@ -52,7 +53,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={appUrl("/login")}
-            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-card hover:opacity-95"
+            className="whitespace-nowrap rounded-full bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-95 sm:px-4"
           >
             Open the app
           </a>

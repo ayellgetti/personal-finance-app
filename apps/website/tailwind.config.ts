@@ -13,7 +13,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Sora", "Inter", "sans-serif"],
+        display: ["Inter", "system-ui", "sans-serif"],
       },
       colors: {
         background: "hsl(var(--background))",
@@ -37,8 +37,8 @@ export default {
         },
       },
       boxShadow: {
-        card: "0 4px 24px -8px hsl(168 40% 20% / 0.12)",
-        elevated: "0 16px 48px -16px hsl(168 40% 20% / 0.24)",
+        card: "0 1px 3px hsl(200 30% 12% / 0.04)",
+        elevated: "0 12px 32px -12px hsl(168 40% 20% / 0.16)",
       },
     },
   },

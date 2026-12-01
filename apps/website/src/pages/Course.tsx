@@ -177,7 +177,7 @@ function StepList({ steps }: { steps: { title: string; body: string }[] }) {
   return (
     <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
       {steps.map((step, index) => (
-        <li key={step.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+        <li key={step.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
           <p className="font-display text-sm font-bold text-primary">{index + 1}</p>
           <h3 className="mt-2 font-display text-lg font-semibold">{step.title}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
@@ -270,7 +270,7 @@ export default function Course() {
             </p>
             <ul className="mt-8 grid gap-5 md:grid-cols-3">
               {levels.map((level, index) => (
-                <li key={level.id} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                <li key={level.id} className="rounded-xl border border-border bg-card p-6 shadow-card">
                   <p className="font-display text-sm font-bold text-primary">{`Level ${index + 1}`}</p>
                   <h3 className="mt-1 font-display text-xl font-semibold">{level.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{level.summary}</p>
@@ -290,7 +290,7 @@ export default function Course() {
                 </p>
                 <div className="mt-8 space-y-6">
                   {level.modules.map((module) => (
-                    <div key={module.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                    <div key={module.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                       <ModuleTable module={module} />
                     </div>
                   ))}
@@ -303,7 +303,7 @@ export default function Course() {
             <h2 className="font-display text-3xl font-bold">What one lesson looks like</h2>
             <p className="mt-4 max-w-3xl text-muted-foreground">{example.lead}</p>
             <StepList steps={example.steps} />
-            <p className="mt-6 max-w-3xl rounded-2xl border border-border bg-muted/50 p-5 text-sm text-muted-foreground">
+            <p className="mt-6 max-w-3xl rounded-xl border border-border bg-muted/50 p-5 text-sm text-muted-foreground">
               {example.disclaimer}
             </p>
           </section>

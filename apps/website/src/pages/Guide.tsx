@@ -260,7 +260,7 @@ function DataTable({ table }: { table: FigureTable }) {
 
 function TableCard({ table }: { table: FigureTable }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-card">
       <DataTable table={table} />
     </div>
   );
@@ -268,7 +268,7 @@ function TableCard({ table }: { table: FigureTable }) {
 
 function InfoCard({ title, body }: TitledText) {
   return (
-    <article className="rounded-2xl border border-border bg-card p-6 shadow-card">
+    <article className="rounded-xl border border-border bg-card p-6 shadow-card">
       <h3 className="font-display text-lg font-semibold">{title}</h3>
       <p className="mt-2 text-sm text-muted-foreground">{body}</p>
     </article>
@@ -295,7 +295,7 @@ export default function Guide() {
             <p className="mt-4 text-muted-foreground">{start.lead}</p>
             <ol className="mt-8 grid gap-5 sm:grid-cols-2">
               {start.steps.map((step, index) => (
-                <li key={step.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                <li key={step.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                   <p className="font-display text-sm font-bold text-primary">{`0${index + 1}`}</p>
                   <h3 className="mt-2 font-display text-lg font-semibold">{step.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
@@ -337,7 +337,7 @@ export default function Guide() {
           <section id="dashboard" className="scroll-mt-24">
             <h2 className="font-display text-3xl font-bold">What the dashboard did with those numbers</h2>
             <p className="mt-4 max-w-3xl text-muted-foreground">{dashboard.lead}</p>
-            <div className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-card">
+            <div className="mt-8 rounded-xl border border-border bg-card p-6 shadow-card">
               <p className="text-sm text-muted-foreground">{dashboard.netWorth.label}</p>
               <p className="mt-1 font-display text-4xl font-bold">{dashboard.netWorth.value}</p>
               <p className="mt-1 text-sm text-muted-foreground">{dashboard.netWorth.detail}</p>
@@ -364,7 +364,7 @@ export default function Guide() {
               <p className="mt-4 text-muted-foreground">{problems.lead}</p>
               <ol className="mt-8 space-y-5">
                 {problems.items.map((item, index) => (
-                  <li key={item.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                  <li key={item.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                     <h3 className="font-display text-lg font-semibold">{`${index + 1}. ${item.title}`}</h3>
                     <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
                   </li>
@@ -379,7 +379,7 @@ export default function Guide() {
               <h3 className="mt-6 font-display text-xl font-semibold">{plan.headline}</h3>
               <ul className="mt-6 space-y-5">
                 {plan.items.map((item) => (
-                  <li key={item.title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                  <li key={item.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                     <p className="text-xs font-semibold uppercase tracking-wide text-primary">{item.tag}</p>
                     <h4 className="mt-1 font-display text-lg font-semibold">{item.title}</h4>
                     <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
@@ -387,7 +387,7 @@ export default function Guide() {
                 ))}
               </ul>
               <p className="mt-6 text-sm text-muted-foreground">{plan.note}</p>
-              <p className="mt-4 rounded-2xl border border-border bg-muted/50 p-5 text-sm text-muted-foreground">
+              <p className="mt-4 rounded-xl border border-border bg-muted/50 p-5 text-sm text-muted-foreground">
                 {plan.disclaimer}
               </p>
             </section>
