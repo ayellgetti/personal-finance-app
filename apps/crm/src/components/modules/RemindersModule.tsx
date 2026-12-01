@@ -9,6 +9,12 @@ import {
   EditAction,
   MODULE_VIEWS,
   ModulePage,
+  SelectAllHead,
+  SelectRowCell,
+  bulkRemove,
+  matchesSearch,
+  useRowSelection,
+  type RowSelection,
   ModuleStatus,
   RemoveAction,
   RowActions,
@@ -107,18 +113,20 @@ function ReminderTable({
   onOpenContact,
   onEdit,
   onRemove,
+  selection,
 }: {
   items: CrmCalendarEvent[];
   contactName: (id: string | null) => string;
   onOpenContact: (contactId: string) => void;
   onEdit: (reminder: CrmCalendarEvent) => void;
   onRemove: (id: string) => void;
+  selection?: RowSelection;
 }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border">
       <Table>
         <TableHeader>
           <TableRow>
+            <SelectAllHead selection={selection} />
             <TableHead>Title</TableHead>
             <TableHead>Remind at</TableHead>
             <TableHead>Contact</TableHead>
@@ -128,7 +136,8 @@ function ReminderTable({
         </TableHeader>
         <TableBody>
           {items.map((reminder) => (
-            <TableRow key={reminder.id}>
+            <TableRow key={reminder.id} data-state={selection?.isSelected(reminder.id) ? "selected" : undefined}>
+              <SelectRowCell selection={selection} id={reminder.id} label={reminder.title} />
               <TableCell className="font-medium">{reminder.title}</TableCell>
               <TableCell>{formatDateTime(reminder.startsAt)}</TableCell>
               <TableCell>
@@ -148,7 +157,6 @@ function ReminderTable({
           ))}
         </TableBody>
       </Table>
-    </div>
   );
 }
 
@@ -308,6 +316,7 @@ export function RemindersModule({
   const [sheetOpen, setSheetOpen] = useState(false);
   const [removeId, setRemoveId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [search, setSearch] = useState("");
 
   const reload = () => {
     void crm.loadReminders({ limit: 100 });
@@ -380,6 +389,12 @@ export function RemindersModule({
 
   const monthLabel = cursor.toLocaleDateString(undefined, { month: "long", year: "numeric" });
 
+  const listItems = crm.reminders.items.filter((reminder) =>
+    matchesSearch(search, [reminder.title, reminder.notes, contactName(reminder.contactId)]),
+  );
+  const canDelete = crm.hasPermission(CRM_PERMISSIONS.calendarDelete);
+  const selection = useRowSelection(listItems.map((reminder) => reminder.id));
+
   return (
     <ModulePage
       view={view}
@@ -392,6 +407,10 @@ export function RemindersModule({
           </Button>
         ) : null
       }
+      search={
+        view !== "calendar" ? { value: search, onChange: setSearch, placeholder: "Search title, contact or notes" } : undefined
+      }
+      selection={canDelete && view === "table" ? bulkRemove(selection, ["reminder", "reminders"], crm.removeCalendarEvent) : undefined}
       toolbar={
         view === "calendar" ? (
           <div className="flex w-full items-center gap-2">
@@ -430,13 +449,14 @@ export function RemindersModule({
         allowed={allowed}
         status={crm.reminders.status}
         errorMessage={crm.reminders.errorMessage}
-        empty={view === "calendar" ? false : crm.reminders.items.length === 0}
-        emptyLabel="No reminders yet"
+        empty={view === "calendar" ? false : listItems.length === 0}
+        emptyLabel={search.trim() ? "No matching reminders" : "No reminders yet"}
         onRetry={reload}
       >
         {view === "table" ? (
           <ReminderTable
-            items={crm.reminders.items}
+            items={listItems}
+            selection={canDelete ? selection : undefined}
             contactName={contactName}
             onOpenContact={onOpenContact}
             onEdit={openEdit}
@@ -445,7 +465,7 @@ export function RemindersModule({
         ) : null}
         {view === "card" ? (
           <ReminderCards
-            items={crm.reminders.items}
+            items={listItems}
             contactName={contactName}
             onOpenContact={onOpenContact}
             onEdit={openEdit}

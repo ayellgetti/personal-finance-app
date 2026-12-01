@@ -16,10 +16,12 @@ import {
   ChevronDown,
   Columns,
   Eye,
+  Filter,
   History,
   LayoutGrid,
   List,
   Pencil,
+  Search,
   ShieldAlert,
   Trash2,
 } from "lucide-react";
@@ -42,6 +44,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TableCell, TableHead } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { usePageHeader } from "@/components/layout/page-header";
@@ -803,9 +806,133 @@ export const MODULE_VIEWS = {
   },
 } satisfies Record<string, ModuleViewOption>;
 
+export type ModuleSearch = {
+  value: string;
+  onChange: (value: string) => void;
+  /** Called on Enter; omit when the list filters as you type */
+  onSubmit?: () => void;
+  placeholder: string;
+};
+
+export type ModuleSelection = {
+  count: number;
+  /** Singular / plural noun for the confirm dialog, e.g. ["contact", "contacts"] */
+  noun: [string, string];
+  onDelete: () => Promise<void>;
+};
+
+/** Tracks checked rows; ids that leave the list (filtered out or deleted) drop out of the selection. */
+export function useRowSelection(ids: readonly string[]) {
+  const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set());
+  const selected = ids.filter((id) => picked.has(id));
+  const all = ids.length > 0 && selected.length === ids.length;
+  return {
+    selected,
+    all,
+    some: selected.length > 0 && !all,
+    isSelected: (id: string) => picked.has(id),
+    toggle: (id: string) =>
+      setPicked((current) => {
+        const next = new Set(current);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+      }),
+    toggleAll: () => setPicked(all ? new Set() : new Set(ids)),
+    clear: () => setPicked(new Set()),
+  };
+}
+
+export function SelectCheckbox({
+  checked,
+  indeterminate = false,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  indeterminate?: boolean;
+  onChange: () => void;
+  label: string;
+}) {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = indeterminate;
+  }, [indeterminate]);
+  return (
+    <input
+      ref={ref}
+      type="checkbox"
+      aria-label={label}
+      checked={checked}
+      onChange={onChange}
+      onClick={(event) => event.stopPropagation()}
+      className="h-4 w-4 cursor-pointer rounded border-input align-middle accent-primary"
+    />
+  );
+}
+
+/** Case-insensitive match used by pages that search the rows they already loaded. */
+export function matchesSearch(query: string, fields: ReadonlyArray<string | null | undefined>): boolean {
+  const q = query.trim().toLowerCase();
+  return !q || fields.some((field) => field?.toLowerCase().includes(q));
+}
+
+export type RowSelection = ReturnType<typeof useRowSelection>;
+
+/** Header cell with the select-all checkbox; renders nothing when the user cannot delete. */
+export function SelectAllHead({ selection }: { selection?: RowSelection }) {
+  if (!selection) return null;
+  return (
+    <TableHead className="w-12">
+      <SelectCheckbox
+        checked={selection.all}
+        indeterminate={selection.some}
+        onChange={selection.toggleAll}
+        label="Select all rows"
+      />
+    </TableHead>
+  );
+}
+
+export function SelectRowCell({ selection, id, label }: { selection?: RowSelection; id: string; label: string }) {
+  if (!selection) return null;
+  return (
+    <TableCell className="w-12">
+      <SelectCheckbox checked={selection.isSelected(id)} onChange={() => selection.toggle(id)} label={`Select ${label}`} />
+    </TableCell>
+  );
+}
+
+/** Bulk delete through the existing single-row remove; the store already toasts each failure. */
+export function bulkRemove(
+  selection: RowSelection,
+  noun: [string, string],
+  remove: (id: string) => Promise<unknown>,
+): ModuleSelection {
+  return {
+    count: selection.selected.length,
+    noun,
+    onDelete: async () => {
+      // shortcut: one request per row (no bulk endpoint), fine for page-sized selections
+      for (const id of selection.selected) {
+        try {
+          await remove(id);
+        } catch {
+          // keep going; the store showed the error toast
+        }
+      }
+      selection.clear();
+    },
+  };
+}
+
 export function ModulePage({
   actions,
   toolbar,
+  search,
+  filters,
+  activeFilters = 0,
+  selection,
   view,
   onViewChange,
   viewOptions,
@@ -813,8 +940,16 @@ export function ModulePage({
 }: {
   /** Primary action buttons (e.g. Add contact) */
   actions?: ReactNode;
-  /** Search / filter controls shown below the breadcrumb row */
+  /** Free-form controls for pages that do not use search/filters */
   toolbar?: ReactNode;
+  /** Search box at the top of the list panel */
+  search?: ModuleSearch;
+  /** Filter fields, shown under the toolbar when the Filter button is on */
+  filters?: ReactNode;
+  /** Number of filters that differ from their default; shown on the Filter button */
+  activeFilters?: number;
+  /** Checked rows; shows the bulk delete button */
+  selection?: ModuleSelection;
   /** Currently active view key — supply to show the view toggle */
   view?: string;
   /** Called when user clicks a view toggle button */
@@ -826,6 +961,10 @@ export function ModulePage({
   const options = viewOptions ?? [MODULE_VIEWS.table, MODULE_VIEWS.card];
   const showViewToggle = view !== undefined && onViewChange !== undefined;
   const header = usePageHeader();
+  // open on arrival when a filter is already applied (e.g. Dashboard -> Follow-ups for today)
+  const [filtersOpen, setFiltersOpen] = useState(activeFilters > 0);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const hasPanel = Boolean(toolbar || search || filters || selection || showViewToggle);
 
   return (
     <div className="space-y-6">
@@ -843,11 +982,70 @@ export function ModulePage({
         </div>
       ) : null}
 
-      {toolbar || showViewToggle ? (
-        /* list panel: filters + view toggle on top, then the table or card grid */
+      {hasPanel ? (
+        /* list panel: bulk delete, search, filters and view toggle on top, then the table or card grid */
         <div className="overflow-hidden rounded-xl border bg-card">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b p-4">
-            <div className="flex flex-1 flex-wrap items-end gap-3">{toolbar}</div>
+          <div className="flex flex-wrap items-center gap-3 border-b px-4 py-3">
+            {selection ? (
+              <>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className={cn("h-9 w-9 shrink-0 rounded-lg", selection.count > 0 && "text-danger hover:text-danger")}
+                  aria-label={
+                    selection.count > 0 ? `Delete ${selection.count} selected` : "Delete selected (select rows first)"
+                  }
+                  disabled={selection.count === 0}
+                  onClick={() => setConfirmDelete(true)}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+                {selection.count > 0 ? (
+                  <span className="text-sm text-muted-foreground">{selection.count} selected</span>
+                ) : null}
+                <span className="h-6 w-px bg-border" aria-hidden />
+              </>
+            ) : null}
+            {search ? (
+              <form
+                role="search"
+                className="flex min-w-[12rem] flex-1 items-center gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  search.onSubmit?.();
+                }}
+              >
+                <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                <input
+                  type="search"
+                  aria-label="Search"
+                  value={search.value}
+                  onChange={(event) => search.onChange(event.target.value)}
+                  placeholder={search.placeholder}
+                  className="h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                />
+              </form>
+            ) : null}
+            {toolbar ? <div className="flex flex-1 flex-wrap items-end gap-3">{toolbar}</div> : null}
+            {!search && !toolbar ? <span className="flex-1" /> : null}
+            {filters ? (
+              <Button
+                type="button"
+                variant={filtersOpen ? "secondary" : "ghost"}
+                className="h-9 gap-2 rounded-lg"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen((open) => !open)}
+              >
+                <Filter className="h-4 w-4" />
+                Filter
+                {activeFilters > 0 ? (
+                  <span className="rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
+                    {activeFilters}
+                  </span>
+                ) : null}
+              </Button>
+            ) : null}
             {showViewToggle ? (
               <div className="flex items-center gap-0.5 rounded-lg border p-1">
                 {options.map((opt) => (
@@ -867,11 +1065,24 @@ export function ModulePage({
               </div>
             ) : null}
           </div>
+          {filters && filtersOpen ? (
+            <div className="flex flex-wrap items-end gap-3 border-b bg-muted/30 px-4 py-3">{filters}</div>
+          ) : null}
           <div className="crm-panel-body">{children}</div>
         </div>
       ) : (
         children
       )}
+
+      {selection ? (
+        <ConfirmRemoveDialog
+          open={confirmDelete}
+          title={`Remove ${selection.count} ${selection.noun[selection.count === 1 ? 0 : 1]}?`}
+          description="This removes every selected row. It cannot be undone from here."
+          onCancel={() => setConfirmDelete(false)}
+          onConfirm={() => selection.onDelete().finally(() => setConfirmDelete(false))}
+        />
+      ) : null}
     </div>
   );
 }

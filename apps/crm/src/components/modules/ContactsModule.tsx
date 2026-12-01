@@ -17,6 +17,11 @@ import {
   SideSheet,
   StatusBadge,
   ViewAction,
+  SelectAllHead,
+  SelectRowCell,
+  bulkRemove,
+  useRowSelection,
+  type RowSelection,
 } from "@/components/modules/shared";
 import { ContactViewSheet } from "@/components/modules/ContactViewSheet";
 import { ImportContactsSheet } from "@/components/modules/ImportContactsSheet";
@@ -77,9 +82,11 @@ function ContactTable({
   onView,
   onEdit,
   onRemove,
+  selection,
 }: {
   items: CrmContact[];
   highlightId?: string | null;
+  selection?: RowSelection;
   canEdit: boolean;
   canDelete: boolean;
   onView: (c: CrmContact) => void;
@@ -90,6 +97,7 @@ function ContactTable({
     <Table>
       <TableHeader>
         <TableRow>
+          <SelectAllHead selection={selection} />
           <TableHead>Name</TableHead>
           <TableHead>Mobile</TableHead>
           <TableHead>Type</TableHead>
@@ -103,8 +111,10 @@ function ContactTable({
           <TableRow
             key={contact.id}
             data-highlighted={highlightId === contact.id ? "true" : undefined}
+            data-state={selection?.isSelected(contact.id) ? "selected" : undefined}
             className="hover:bg-muted/40"
           >
+            <SelectRowCell selection={selection} id={contact.id} label={contact.name} />
             <TableCell className="font-medium">{contact.name}</TableCell>
             <TableCell className="text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
@@ -257,40 +267,29 @@ export function ContactsModule({ highlightId }: { highlightId?: string | null })
     }
   };
 
-  const toolbar = (
-    <form
-      className="flex flex-1 flex-wrap items-end gap-3"
-      onSubmit={(event) => {
-        event.preventDefault();
-        setAppliedSearch(search.trim());
-      }}
-    >
-      <Field id="contact-search" label="Search">
-        <Input
-          id="contact-search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Name or mobile"
-          className="rounded-xl"
-        />
-      </Field>
-      <Field id="contact-type-filter" label="Type">
-        <NativeSelect id="contact-type-filter" aria-label="Type" value={type} onChange={setType}>
-          <option value="">All types</option>
-          {contactTypeOptions()}
-        </NativeSelect>
-      </Field>
-      <Button type="submit" variant="outline" className="rounded-xl">
-        Search
-      </Button>
-    </form>
-  );
+  const canDelete = crm.hasPermission(CRM_PERMISSIONS.contactsDelete);
+  const selection = useRowSelection(crm.contacts.items.map((contact) => contact.id));
 
   return (
     <ModulePage
       view={view}
       onViewChange={(v) => setView(v as ViewMode)}
-      toolbar={toolbar}
+      search={{
+        value: search,
+        onChange: setSearch,
+        onSubmit: () => setAppliedSearch(search.trim()),
+        placeholder: "Search name or mobile",
+      }}
+      filters={
+        <Field id="contact-type-filter" label="Type">
+          <NativeSelect id="contact-type-filter" aria-label="Type" value={type} onChange={setType}>
+            <option value="">All types</option>
+            {contactTypeOptions()}
+          </NativeSelect>
+        </Field>
+      }
+      activeFilters={type ? 1 : 0}
+      selection={canDelete && view === "table" ? bulkRemove(selection, ["contact", "contacts"], crm.removeContact) : undefined}
       actions={
         crm.hasPermission(CRM_PERMISSIONS.contactsCreate) ? (
           <>
@@ -326,8 +325,9 @@ export function ContactsModule({ highlightId }: { highlightId?: string | null })
           <ContactTable
             items={crm.contacts.items}
             highlightId={highlightId}
+            selection={canDelete ? selection : undefined}
             canEdit={crm.hasPermission(CRM_PERMISSIONS.contactsUpdate)}
-            canDelete={crm.hasPermission(CRM_PERMISSIONS.contactsDelete)}
+            canDelete={canDelete}
             onView={setViewing}
             onEdit={openEdit}
             onRemove={setRemoveId}

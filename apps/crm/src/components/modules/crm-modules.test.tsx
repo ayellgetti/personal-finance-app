@@ -35,6 +35,7 @@ import {
   listRoles,
   listTasks,
   listCrmUsers,
+  removeContact,
   resetCrmUserPassword,
   updateCalendarEvent,
   updateRole,
@@ -179,6 +180,23 @@ describe("CRM modules", () => {
     expect(screen.getByText("Mobile is required")).toBeInTheDocument();
   });
 
+  it("bulk removes the checked contacts after confirming", async () => {
+    listContacts.mockResolvedValue(emptyPage(contacts));
+    removeContact.mockResolvedValue(undefined);
+    renderCrm(<ContactsModule />);
+    expect(await screen.findByText("Lead Person")).toBeInTheDocument();
+
+    expect(screen.getByRole("button", { name: /Delete selected/ })).toBeDisabled();
+    fireEvent.click(screen.getByLabelText("Select Lead Person"));
+    fireEvent.click(screen.getByLabelText("Select Vendor Person"));
+    fireEvent.click(screen.getByRole("button", { name: "Delete 2 selected" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Remove" }));
+
+    await waitFor(() => expect(removeContact).toHaveBeenCalledTimes(2));
+    expect(removeContact).toHaveBeenCalledWith("c-lead");
+    expect(removeContact).toHaveBeenCalledWith("c-vendor");
+  });
+
   it("filters the table by contact type", async () => {
     listContacts.mockImplementation(async (query?: { type?: string }) => {
       const items = query?.type ? contacts.filter((row) => row.type === query.type) : contacts;
@@ -188,6 +206,7 @@ describe("CRM modules", () => {
     expect(await screen.findByText("Lead Person")).toBeInTheDocument();
     expect(screen.getByText("Vendor Person")).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("button", { name: "Filter" }));
     fireEvent.change(screen.getByLabelText("Type"), { target: { value: "lead" } });
 
     await waitFor(() => {
@@ -1105,6 +1124,7 @@ describe("CRM modules", () => {
     expect(await screen.findByText("Due today enquiry")).toBeInTheDocument();
     expect(screen.getByText("Due later enquiry")).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("button", { name: "Filter" }));
     fireEvent.change(screen.getByLabelText("When"), { target: { value: "today" } });
     await waitFor(() => {
       expect(screen.getByText("Due today enquiry")).toBeInTheDocument();
@@ -1173,6 +1193,7 @@ describe("CRM modules", () => {
     renderCrm(<ClientsModule onOpenContact={() => undefined} onOpenPayments={() => undefined} />);
 
     await screen.findByText("Acme Events");
+    fireEvent.click(screen.getByRole("button", { name: "Filter" }));
     fireEvent.change(screen.getByLabelText("From"), { target: { value: "2026-12-01" } });
     fireEvent.change(screen.getByLabelText("To"), { target: { value: "2026-12-31" } });
 

@@ -9,6 +9,10 @@ import {
   EditAction,
   Field,
   ModulePage,
+  SelectAllHead,
+  SelectRowCell,
+  bulkRemove,
+  useRowSelection,
   ModuleStatus,
   NativeSelect,
   RemoveAction,
@@ -433,42 +437,47 @@ export function InvoicesModule() {
     }
   };
 
-  const toolbar = (
-    <form
-      className="flex flex-1 flex-wrap items-end gap-3"
-      onSubmit={(event) => {
-        event.preventDefault();
-        setAppliedSearch(search.trim());
-      }}
-    >
-      <Field id="invoice-search" label="Search">
-        <Input
-          id="invoice-search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Number, name, or mobile"
-          className="rounded-xl"
-        />
-      </Field>
-      <Field id="invoice-status-filter" label="Status">
-        <NativeSelect id="invoice-status-filter" aria-label="Status" value={statusFilter} onChange={setStatusFilter}>
-          <option value="">All statuses</option>
-          {CRM_INVOICE_STATUSES.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </NativeSelect>
-      </Field>
-      <Button type="submit" variant="outline" className="rounded-xl">
-        Search
-      </Button>
-    </form>
+  const selection = useRowSelection(items.map((invoice) => invoice.id));
+  const bulk = bulkRemove(selection, ["invoice", "invoices"], (id) =>
+    removeInvoice(id).catch((error: unknown) => {
+      toast.error(error instanceof Error ? error.message : "Unable to remove invoice");
+      throw error;
+    }),
   );
 
   return (
     <ModulePage
-      toolbar={toolbar}
+      search={{
+        value: search,
+        onChange: setSearch,
+        onSubmit: () => setAppliedSearch(search.trim()),
+        placeholder: "Search number, name or mobile",
+      }}
+      filters={
+        <Field id="invoice-status-filter" label="Status">
+          <NativeSelect id="invoice-status-filter" aria-label="Status" value={statusFilter} onChange={setStatusFilter}>
+            <option value="">All statuses</option>
+            {CRM_INVOICE_STATUSES.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </NativeSelect>
+        </Field>
+      }
+      activeFilters={statusFilter ? 1 : 0}
+      selection={
+        canDelete
+          ? {
+              ...bulk,
+              onDelete: async () => {
+                await bulk.onDelete();
+                toast.success("Invoices removed");
+                reload();
+              },
+            }
+          : undefined
+      }
       actions={
         canCreate ? (
           <Button type="button" className="rounded-xl" onClick={openCreate}>
@@ -489,6 +498,7 @@ export function InvoicesModule() {
         <Table>
           <TableHeader>
             <TableRow>
+              <SelectAllHead selection={canDelete ? selection : undefined} />
               <TableHead>Number</TableHead>
               <TableHead>Bill to</TableHead>
               <TableHead>Status</TableHead>
@@ -499,7 +509,8 @@ export function InvoicesModule() {
           </TableHeader>
           <TableBody>
             {items.map((invoice) => (
-              <TableRow key={invoice.id}>
+              <TableRow key={invoice.id} data-state={selection.isSelected(invoice.id) ? "selected" : undefined}>
+                <SelectRowCell selection={canDelete ? selection : undefined} id={invoice.id} label={invoice.number} />
                 <TableCell className="font-medium">{invoice.number}</TableCell>
                 <TableCell>
                   <span className="block">{invoice.billToName}</span>

@@ -27,6 +27,10 @@ import {
   Field,
   MODULE_VIEWS,
   ModulePage,
+  SelectAllHead,
+  SelectRowCell,
+  bulkRemove,
+  useRowSelection,
   ModuleStatus,
   ChoiceSelect,
   NativeSelect,
@@ -321,30 +325,23 @@ export function ClientsModule({
     }
   };
 
+  const canDelete = crm.hasPermission(CRM_PERMISSIONS.clientsDelete);
+  const selection = useRowSelection(crm.clients.items.map((client) => client.id));
+
   return (
     <ModulePage
       view={view}
       onViewChange={(next) => setView(next as ViewMode)}
       viewOptions={VIEW_OPTIONS}
-      toolbar={
+      toolbar={view === "calendar" ? <MonthNav cursor={cursor} onChange={setCursor} /> : undefined}
+      search={{
+        value: search,
+        onChange: setSearch,
+        onSubmit: () => setAppliedSearch(search.trim()),
+        placeholder: "Search billing name or GSTIN",
+      }}
+      filters={
         <>
-        {view === "calendar" ? <MonthNav cursor={cursor} onChange={setCursor} /> : null}
-        <form
-          className="flex flex-1 flex-wrap items-end gap-3"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setAppliedSearch(search.trim());
-          }}
-        >
-          <Field id="client-search" label="Search">
-            <Input
-              id="client-search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Billing name or GSTIN"
-              className="rounded-xl"
-            />
-          </Field>
           <Field id="client-status-filter" label="Status">
             <NativeSelect id="client-status-filter" aria-label="Status" value={statusFilter} onChange={setStatusFilter}>
               <option value="">All statuses</option>
@@ -375,12 +372,10 @@ export function ClientsModule({
               </Field>
             </>
           )}
-          <Button type="submit" variant="outline" className="rounded-xl">
-            Search
-          </Button>
-        </form>
         </>
       }
+      activeFilters={[statusFilter, fromDate, toDate].filter(Boolean).length}
+      selection={canDelete && view === "table" ? bulkRemove(selection, ["booking", "bookings"], crm.removeClient) : undefined}
       actions={
         crm.hasPermission(CRM_PERMISSIONS.clientsCreate) ? (
           <Button type="button" className="rounded-xl" onClick={openCreate}>
@@ -462,6 +457,7 @@ export function ClientsModule({
           <Table>
             <TableHeader>
               <TableRow>
+                <SelectAllHead selection={canDelete ? selection : undefined} />
                 <TableHead>Billing name</TableHead>
                 <TableHead>Contact</TableHead>
                 <TableHead>Start date</TableHead>
@@ -475,7 +471,8 @@ export function ClientsModule({
               {crm.clients.items.map((client) => {
                 const dates = bookingDatesForClient(client, bookingsByContactId[client.contactId] ?? []);
                 return (
-                  <TableRow key={client.id}>
+                  <TableRow key={client.id} data-state={selection.isSelected(client.id) ? "selected" : undefined}>
+                    <SelectRowCell selection={canDelete ? selection : undefined} id={client.id} label={client.billingName} />
                     <TableCell className="font-medium">
                       <button
                         type="button"

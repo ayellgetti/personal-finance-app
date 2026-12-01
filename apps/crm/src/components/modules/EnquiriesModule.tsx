@@ -29,6 +29,12 @@ import {
   IconAction,
   MODULE_VIEWS,
   ModulePage,
+  SelectAllHead,
+  SelectRowCell,
+  bulkRemove,
+  matchesSearch,
+  useRowSelection,
+  type RowSelection,
   ModuleStatus,
   NativeSelect,
   RemoveAction,
@@ -534,9 +540,11 @@ function EnquiryTable({
   onRemove,
   onFollow,
   onConvert,
+  selection,
 }: {
   items: CrmEnquiry[];
   contactName: (id: string) => string;
+  selection?: RowSelection;
   onView: (enquiry: CrmEnquiry) => void;
   onEdit: (enquiry: CrmEnquiry) => void;
   onRemove: (id: string) => void;
@@ -548,6 +556,7 @@ function EnquiryTable({
     <Table>
       <TableHeader>
         <TableRow>
+          <SelectAllHead selection={selection} />
           <TableHead>Title</TableHead>
           <TableHead>Contact</TableHead>
           <TableHead>Source</TableHead>
@@ -558,7 +567,12 @@ function EnquiryTable({
       </TableHeader>
       <TableBody>
         {items.map((enquiry) => (
-          <TableRow key={enquiry.id} className={cn(enquiry.status === "closed" && "opacity-60")}>
+          <TableRow
+            key={enquiry.id}
+            data-state={selection?.isSelected(enquiry.id) ? "selected" : undefined}
+            className={cn(enquiry.status === "closed" && "opacity-60")}
+          >
+            <SelectRowCell selection={selection} id={enquiry.id} label={enquiry.title} />
             <TableCell>
               <button
                 type="button"
@@ -869,6 +883,7 @@ export function EnquiriesModule({
   const allowed = crm.hasPermission(CRM_PERMISSIONS.enquiriesRead);
   const [view, setView] = useState<ViewMode>("kanban");
   const [statusFilter, setStatusFilter] = useState("");
+  const [search, setSearch] = useState("");
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<CrmEnquiry | null>(null);
@@ -1015,6 +1030,12 @@ export function EnquiriesModule({
     }
   };
 
+  const items = crm.enquiries.items.filter((enquiry) =>
+    matchesSearch(search, [enquiry.title, contactName(enquiry.contactId)]),
+  );
+  const canDelete = crm.hasPermission(CRM_PERMISSIONS.enquiriesDelete);
+  const selection = useRowSelection(items.map((enquiry) => enquiry.id));
+
   return (
     <ModulePage
       view={view}
@@ -1027,7 +1048,8 @@ export function EnquiriesModule({
           </Button>
         ) : null
       }
-      toolbar={
+      search={{ value: search, onChange: setSearch, placeholder: "Search title or contact" }}
+      filters={
         view !== "kanban" ? (
           <Field id="enquiry-status-filter" label="Stage">
             <NativeSelect
@@ -1040,8 +1062,10 @@ export function EnquiriesModule({
               {enquiryStatusOptions()}
             </NativeSelect>
           </Field>
-        ) : null
+        ) : undefined
       }
+      activeFilters={statusFilter && view !== "kanban" ? 1 : 0}
+      selection={canDelete && view === "table" ? bulkRemove(selection, ["enquiry", "enquiries"], crm.removeEnquiry) : undefined}
     >
       {/* Content */}
       <ModuleStatus
@@ -1049,13 +1073,14 @@ export function EnquiriesModule({
         allowed={allowed}
         status={crm.enquiries.status}
         errorMessage={crm.enquiries.errorMessage}
-        empty={crm.enquiries.items.length === 0}
-        emptyLabel="No enquiries yet"
+        empty={items.length === 0}
+        emptyLabel={search.trim() ? "No matching enquiries" : "No enquiries yet"}
         onRetry={reload}
       >
         {view === "table" ? (
           <EnquiryTable
-            items={crm.enquiries.items}
+            items={items}
+            selection={canDelete ? selection : undefined}
             contactName={contactName}
             onView={setViewingEnquiry}
             onEdit={openEdit}
@@ -1065,7 +1090,7 @@ export function EnquiriesModule({
           />
         ) : view === "card" ? (
           <EnquiryCards
-            items={crm.enquiries.items}
+            items={items}
             contactName={contactName}
             onView={setViewingEnquiry}
             onEdit={openEdit}
@@ -1075,7 +1100,7 @@ export function EnquiriesModule({
           />
         ) : (
           <EnquiryKanban
-            items={crm.enquiries.items}
+            items={items}
             contactName={contactName}
             onView={setViewingEnquiry}
             onEdit={openEdit}

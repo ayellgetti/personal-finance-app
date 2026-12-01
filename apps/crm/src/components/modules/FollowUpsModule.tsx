@@ -12,6 +12,12 @@ import {
   Field,
   MODULE_VIEWS,
   ModulePage,
+  SelectAllHead,
+  SelectRowCell,
+  bulkRemove,
+  matchesSearch,
+  useRowSelection,
+  type RowSelection,
   ModuleStatus,
   ChoiceSelect,
   NativeSelect,
@@ -154,17 +160,20 @@ function FollowUpTable({
   enquiryById,
   onEdit,
   onRemove,
+  selection,
 }: {
   items: CrmFollowUp[];
   enquiryById: (id: string) => CrmEnquiry | undefined;
   onEdit: (item: CrmFollowUp) => void;
   onRemove: (id: string) => void;
+  selection?: RowSelection;
 }) {
   const crm = useCrm();
   return (
     <Table>
       <TableHeader>
         <TableRow>
+          <SelectAllHead selection={selection} />
           <TableHead>Date</TableHead>
           <TableHead>Enquiry</TableHead>
           <TableHead>Status</TableHead>
@@ -182,7 +191,9 @@ function FollowUpTable({
               key={item.id}
               className={cn(overdue && "bg-destructive/10")}
               data-overdue={overdue ? "true" : undefined}
+              data-state={selection?.isSelected(item.id) ? "selected" : undefined}
             >
+              <SelectRowCell selection={selection} id={item.id} label={enquiry?.title ?? "follow-up"} />
               <TableCell className="font-medium">{formatDateTime(item.dueAt)}</TableCell>
               <TableCell>{enquiry?.title ?? item.enquiryId}</TableCell>
               <TableCell><StageBadge stage={item.stage} /></TableCell>
@@ -439,6 +450,7 @@ export function FollowUpsModule({
   const [view, setView] = useState<ViewMode>("timeline");
   const [enquiryFilter, setEnquiryFilter] = useState("");
   const [stageFilter, setStageFilter] = useState("");
+  const [search, setSearch] = useState("");
   const [outcomeFilter, setOutcomeFilter] = useState<"all" | "open" | "closed">("all");
   const [dueFilter, setDueFilter] = useState<DueFilter>(initialDueFilter);
   const [form, setForm] = useState<FormState>(EMPTY);
@@ -525,10 +537,15 @@ export function FollowUpsModule({
   }, [crm.enquiries.items, enquiryFilter, outcomeFilter, dueFilter]);
 
   const filteredFollowUps = useMemo(() => {
-    if (dueFilter === "all") return crm.followUps.items;
     const now = new Date();
-    return crm.followUps.items.filter((item) => matchesDueFilter(item.nextFollowupDate, dueFilter, now));
-  }, [crm.followUps.items, dueFilter]);
+    return crm.followUps.items.filter(
+      (item) =>
+        (dueFilter === "all" || matchesDueFilter(item.nextFollowupDate, dueFilter, now)) &&
+        matchesSearch(search, [crm.enquiries.items.find((enquiry) => enquiry.id === item.enquiryId)?.title, item.notes]),
+    );
+  }, [crm.followUps.items, crm.enquiries.items, dueFilter, search]);
+  const canDelete = crm.hasPermission(CRM_PERMISSIONS.followUpsDelete);
+  const selection = useRowSelection(filteredFollowUps.map((item) => item.id));
 
   const openCreate = (enquiry?: CrmEnquiry, nextFollowupDay?: string) => {
     const selected = enquiry ?? crm.enquiries.items[0];
@@ -633,7 +650,19 @@ export function FollowUpsModule({
           </Button>
         ) : null
       }
-      toolbar={
+      search={
+        view === "table" || view === "card"
+          ? { value: search, onChange: setSearch, placeholder: "Search enquiry or notes" }
+          : undefined
+      }
+      selection={canDelete && view === "table" ? bulkRemove(selection, ["follow-up", "follow-ups"], crm.removeFollowUp) : undefined}
+      activeFilters={
+        view === "calendar"
+          ? 0
+          : [enquiryFilter, view === "timeline" ? outcomeFilter !== "all" : stageFilter, dueFilter !== "all"].filter(Boolean)
+              .length
+      }
+      filters={
         view !== "calendar" ? (
           <>
             <Field id="followup-enquiry-filter" label="Enquiry">
@@ -694,7 +723,10 @@ export function FollowUpsModule({
               </NativeSelect>
             </Field>
           </>
-        ) : (
+        ) : undefined
+      }
+      toolbar={
+        view === "calendar" ? (
           <div className="flex w-full items-center gap-2">
             <Button
               type="button"
@@ -723,7 +755,7 @@ export function FollowUpsModule({
               Today
             </Button>
           </div>
-        )
+        ) : undefined
       }
     >
       <ModuleStatus
@@ -744,6 +776,7 @@ export function FollowUpsModule({
         {view === "table" ? (
           <FollowUpTable
             items={filteredFollowUps}
+            selection={canDelete ? selection : undefined}
             enquiryById={enquiryById}
             onEdit={openEdit}
             onRemove={setRemoveId}

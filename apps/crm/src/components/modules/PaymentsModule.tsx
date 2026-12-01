@@ -22,6 +22,10 @@ import {
   Field,
   MODULE_VIEWS,
   ModulePage,
+  SelectAllHead,
+  SelectRowCell,
+  bulkRemove,
+  useRowSelection,
   ModuleStatus,
   ChoiceSelect,
   NativeSelect,
@@ -402,45 +406,41 @@ export function PaymentsModule({
     }
   };
 
+  const canDelete = crm.hasPermission(CRM_PERMISSIONS.paymentsDelete);
+  const selection = useRowSelection(filteredPayments.map((payment) => payment.id));
+
   return (
     <ModulePage
       view={view}
       onViewChange={(next) => setView(next as ViewMode)}
       viewOptions={VIEW_OPTIONS}
       toolbar={
-        <>
-        {view === "calendar" ? <MonthNav cursor={cursor} onChange={setCursor} /> : null}
-        <div className="flex flex-1 flex-wrap items-end gap-3">
-          <Field id="payment-status-filter" label="Status">
-            <NativeSelect
-              id="payment-status-filter"
-              aria-label="Status"
-              value={statusFilter}
-              onChange={setStatusFilter}
-            >
-              <option value="">All statuses</option>
-              {paymentStatusOptions()}
-            </NativeSelect>
-          </Field>
-          {view !== "calendar" ? (
-            <Field id="payment-search" label="Search">
-              <Input
-                id="payment-search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Name, mobile, reference"
-                className="rounded-xl"
-              />
-            </Field>
-          ) : null}
-          {clientId ? (
-            <Button type="button" variant="outline" className="rounded-xl" onClick={onClearClientFilter}>
-              Clear booked filter
-            </Button>
-          ) : null}
-        </div>
-        </>
+        view === "calendar" || clientId ? (
+          <>
+            {view === "calendar" ? <MonthNav cursor={cursor} onChange={setCursor} /> : null}
+            {clientId ? (
+              <Button type="button" variant="outline" className="rounded-xl" onClick={onClearClientFilter}>
+                Clear booked filter
+              </Button>
+            ) : null}
+          </>
+        ) : undefined
       }
+      search={
+        view !== "calendar"
+          ? { value: search, onChange: setSearch, placeholder: "Search name, mobile or reference" }
+          : undefined
+      }
+      filters={
+        <Field id="payment-status-filter" label="Status">
+          <NativeSelect id="payment-status-filter" aria-label="Status" value={statusFilter} onChange={setStatusFilter}>
+            <option value="">All statuses</option>
+            {paymentStatusOptions()}
+          </NativeSelect>
+        </Field>
+      }
+      activeFilters={statusFilter ? 1 : 0}
+      selection={canDelete && view === "table" ? bulkRemove(selection, ["payment", "payments"], crm.removePayment) : undefined}
       actions={
         crm.hasPermission(CRM_PERMISSIONS.paymentsCreate) ? (
           <Button type="button" className="rounded-xl" onClick={openCreate}>
@@ -528,6 +528,7 @@ export function PaymentsModule({
           <Table>
             <TableHeader>
               <TableRow>
+                <SelectAllHead selection={canDelete ? selection : undefined} />
                 <TableHead>Payee</TableHead>
                 <TableHead>Amount</TableHead>
                 <TableHead>Type</TableHead>
@@ -540,7 +541,8 @@ export function PaymentsModule({
             </TableHeader>
             <TableBody>
               {filteredPayments.map((payment) => (
-                <TableRow key={payment.id}>
+                <TableRow key={payment.id} data-state={selection.isSelected(payment.id) ? "selected" : undefined}>
+                  <SelectRowCell selection={canDelete ? selection : undefined} id={payment.id} label={payeeName(payment)} />
                   <TableCell className="font-medium">
                     <button type="button" className="text-left underline-offset-2 hover:underline" onClick={() => openPayment(payment)}>
                       {payeeName(payment)}
