@@ -560,6 +560,16 @@ Staff can send email, SMS, and in-app notifications from a saved template or by 
 
 **Validate:** `pnpm --filter api test` (communications and RBAC), `pnpm --filter api typecheck`, `pnpm --filter crm typecheck`, `pnpm --filter mobile typecheck`.
 
+### Phase D12 — Desktop CRM layout refresh
+
+**Status: COMPLETED** (frontend only, `apps/crm`; no API, Prisma, OpenAPI, envelope, or dependency changes)
+
+Restyled the desktop CRM: indigo theme tokens and Inter for all text, a sidebar with plain-case group labels and a lavender active row, a header breadcrumb, and an avatar-only account menu. `ModulePage` renders the page title and actions, and puts list controls in one bordered panel with a search box, a Filter toggle, and the Table/Cards switch. Seven list pages (Contacts, Booked, Enquiries, Follow-ups, Payments, Invoices, Reminders) gained row checkboxes and a confirmed bulk delete that calls the existing single-row delete for each checked row. Change password moved from My profile into an account-menu dialog that shares `ChangePasswordForm`.
+
+Decisions: no bulk-delete endpoint (one request per checked row is enough for page-sized selections), native checkboxes instead of a new Radix dependency, and no global search, sidebar collapse, or dashboard trend percentages, because the CRM has no data behind them. Users and Roles have no row delete in the API, and Communications and Calendar keep their own toolbars.
+
+**Validate (2026-12-02):** `pnpm --filter crm typecheck` — exit 0. `pnpm --filter crm lint` — 0 errors, 45 warnings (all `react-refresh/only-export-components`). `pnpm --filter crm test` — 19 files, 91 tests, all passing. The refreshed screens were not visually verified in an automated browser.
+
 ### Phase W1 — Website overhaul
 
 **Status: COMPLETED** (frontend only; no API, Prisma, OpenAPI, envelope, or dependency changes)
