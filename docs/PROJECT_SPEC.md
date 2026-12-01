@@ -112,7 +112,7 @@ Env examples: root `.env.example` (Compose / `.env.dev`) and `apps/api/.env.exam
 | --- | --- | --- |
 | Web | `apps/web` | Authenticated Freedom Planner UI (`8080` in Compose) |
 | Website | `apps/website` | Public marketing site (`8081`); links into the product via `VITE_APP_URL` |
-| CRM | `apps/crm` | Sales CRM UI (`8082`). Production Compose also runs extra copies for travel and banquet. Dashboard, pipeline, tasks, calendar, users/roles. Public pages (no auth): walkthroughs `/banquet`, `/real-estate`, `/freedom`, banquet intake `/banquet-enquiry`, banquet handover checklist `/banquet-checklist` (fill, print, or copy a WhatsApp handover message; no API), and travel intake `/travel-enquiry`. |
+| CRM | `apps/crm` | Sales CRM UI (`8082`). Production Compose also runs extra copies for travel and banquet. Dashboard, pipeline, tasks, calendar, users/roles. Public pages (no auth): walkthroughs `/banquet`, `/real-estate`, `/freedom` and travel intake `/travel-enquiry`. |
 | Mobile | `apps/mobile` | CRM Mobile UI (`8085`); phone-first shell over the same `/api/crm`. Sticky header (menu drawer, profile, and a plus-circle quick add on Home only) and a five-tab bottom nav: Home, Enquiries, Calendar, Booked, Payments. Contacts stays in the drawer. No public pages. |
 | Mobile FP | `apps/mobile-fp` | Freedom Planner Mobile PWA (`8086`); bottom tabs Home, My Plan, Wealth, Goals, and Advisor, with Profile in the header. Uses existing `/api` finance routes and `requireAuth`, never CRM permissions. |
 | API | `apps/api` | Express backend (`5001`), Swagger `/docs`; finance + `/api/crm` |
@@ -170,7 +170,7 @@ apps/crm/src/
 ├── lib/api.ts
 ├── lib/auth/
 ├── lib/crm/              # remote.ts, store.tsx (me + list caches)
-├── pages/                # Login, ForgotPassword, Index, NotFound, public HTML walkthroughs (`/banquet`, `/real-estate`, `/freedom`), public intake (`/banquet-enquiry`, `/travel-enquiry`), banquet handover checklist (`/banquet-checklist`)
+├── pages/                # Login, ForgotPassword, Index, NotFound, public HTML walkthroughs (`/banquet`, `/real-estate`, `/freedom`), public intake (`/travel-enquiry`)
 ├── types/crm.ts
 └── main.tsx
 ```
