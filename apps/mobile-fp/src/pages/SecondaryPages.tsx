@@ -217,7 +217,7 @@ export function SetupPage() {
       <h2 className="font-display text-2xl font-bold">Quick Setup</h2>
       <p className="text-sm text-muted-foreground">Complete only what applies now. You can return at any time.</p>
       {steps.map(([label, done, to], index) => (
-        <Link key={label} to={to} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4">
+        <Link key={label} to={to} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
           <span className={done ? "flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground" : "flex h-8 w-8 items-center justify-center rounded-full bg-secondary"}>{done ? "✓" : index + 1}</span>
           <span className="font-medium">{label}</span>
         </Link>
@@ -290,7 +290,7 @@ export function StatementsPage() {
       />
       <p className="text-xs text-muted-foreground">PDF, CSV, Excel, and text files are parsed by the existing server analyzer.</p>
       {items.length ? items.map((item) => (
-        <div key={item.id} className="rounded-2xl border border-border bg-card p-4">
+        <div key={item.id} className="rounded-xl border border-border bg-card p-4">
           <p className="font-semibold">{item.title || item.fileName || "Statement"}</p>
           <p className="text-xs text-muted-foreground">{formatUpdated(item.createdAt)}</p>
         </div>
@@ -368,5 +368,5 @@ export function StaticLearningPage({ kind }: { kind: "course" | "learn" }) {
   const lessons = kind === "course"
     ? ["Build your financial foundation", "Control cash flow and debt", "Grow wealth consistently", "Plan financial freedom"]
     : ["Emergency funds", "Insurance basics", "Debt avalanche", "SIP and compounding", "Retirement assumptions"];
-  return <div className="space-y-4"><h2 className="font-display text-2xl font-bold">{kind === "course" ? "Freedom Course" : "Learning Hub"}</h2><p className="text-sm text-muted-foreground">Educational content only; projections and examples are not guaranteed outcomes.</p>{lessons.map((lesson, index) => <div key={lesson} className="rounded-2xl border border-border bg-card p-4"><p className="text-xs font-semibold text-primary">LESSON {index + 1}</p><p className="mt-1 font-semibold">{lesson}</p></div>)}</div>;
+  return <div className="space-y-4"><h2 className="font-display text-2xl font-bold">{kind === "course" ? "Freedom Course" : "Learning Hub"}</h2><p className="text-sm text-muted-foreground">Educational content only; projections and examples are not guaranteed outcomes.</p>{lessons.map((lesson, index) => <div key={lesson} className="rounded-xl border border-border bg-card p-4"><p className="text-xs font-semibold text-primary">LESSON {index + 1}</p><p className="mt-1 font-semibold">{lesson}</p></div>)}</div>;
 }

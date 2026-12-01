@@ -26,7 +26,7 @@ import type { FinanceEntity } from "@/lib/finance/remote";
 
 function Metric({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-3">
+    <div className="rounded-xl border border-border bg-card p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 break-words font-display text-lg font-bold">{value}</p>
       {note ? <p className="mt-1 text-[11px] text-muted-foreground">{note}</p> : null}
@@ -67,7 +67,7 @@ export function HomePage() {
       </div>
 
       {!report.cashflow.incomeRecorded ? (
-        <Link to="/my-plan/income?new=1" className="flex items-start gap-3 rounded-2xl border border-warning/40 bg-warning/10 p-4">
+        <Link to="/my-plan/income?new=1" className="flex items-start gap-3 rounded-xl border border-warning/40 bg-warning/10 p-4">
           <CircleAlert className="mt-0.5 h-5 w-5 text-warning" />
           <span>
             <span className="block text-sm font-semibold">Complete your income</span>
@@ -187,7 +187,7 @@ function HubPage({ kind }: { kind: keyof typeof HUBS }) {
         {HUBS[kind].map((item) => {
           const Icon = item.icon;
           return (
-            <Link key={item.to} to={item.to} className="flex min-h-16 items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
+            <Link key={item.to} to={item.to} className="flex min-h-16 items-center gap-3 rounded-xl border border-border bg-card p-4">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-primary">
                 <Icon className="h-5 w-5" />
               </span>
@@ -432,7 +432,7 @@ export function ResourcePage({ resource }: { resource: keyof typeof RESOURCE_CON
           <button
             key={String(row.id)}
             type="button"
-            className="w-full rounded-2xl border border-border bg-card p-4 text-left shadow-sm"
+            className="w-full rounded-xl border border-border bg-card p-4 text-left"
             onClick={() => startEdit(row)}
           >
             <div className="flex items-start justify-between gap-3">

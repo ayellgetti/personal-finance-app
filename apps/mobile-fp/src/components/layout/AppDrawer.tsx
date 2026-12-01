@@ -20,11 +20,11 @@ export function AppDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" className="left-[max(0px,calc(50%-24rem))] flex w-[17rem] flex-col gap-0 overflow-hidden p-0 pt-safe">
         <div className="flex items-center gap-3 border-b border-border px-5 py-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary">
-            <WalletCards className="h-5 w-5 text-primary-foreground" aria-hidden />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+            <WalletCards className="h-4 w-4 text-primary-foreground" aria-hidden />
           </div>
           <div className="min-w-0 leading-tight">
-            <SheetTitle className="truncate font-display text-base font-bold">Freedom Planner Mobile</SheetTitle>
+            <SheetTitle className="truncate text-base font-bold text-primary">Freedom Planner Mobile</SheetTitle>
             <SheetDescription className="truncate text-xs">{user?.email ?? "Signed in"}</SheetDescription>
           </div>
         </div>
@@ -40,10 +40,10 @@ export function AppDrawer({
                   onClick={() => onOpenChange(false)}
                   className={({ isActive }) =>
                     cn(
-                      "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
                       isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                        ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
+                        : "text-sidebar-foreground hover:bg-muted",
                     )
                   }
                 >
@@ -60,7 +60,7 @@ export function AppDrawer({
           <Button
             type="button"
             variant="outline"
-            className="rounded-xl"
+            className="rounded-lg"
             onClick={() => {
               onOpenChange(false);
               void logout();

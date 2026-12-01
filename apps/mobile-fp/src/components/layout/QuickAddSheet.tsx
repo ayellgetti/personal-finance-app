@@ -54,9 +54,9 @@ export function QuickAddSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="rounded-t-3xl px-4 pb-safe pt-5">
+      <SheetContent side="bottom" className="rounded-t-2xl px-4 pb-safe pt-5">
         <SheetHeader className="px-1 text-left">
-          <SheetTitle className="font-display text-lg">Create</SheetTitle>
+          <SheetTitle className="text-lg">Create</SheetTitle>
           <SheetDescription>Pick what you want to add.</SheetDescription>
         </SheetHeader>
 
@@ -71,9 +71,9 @@ export function QuickAddSheet({
                   onOpenChange(false);
                   navigate(action.to);
                 }}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-left transition-colors hover:bg-secondary tap-highlight-none"
+                className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:bg-muted tap-highlight-none"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <span className="min-w-0">

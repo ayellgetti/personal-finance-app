@@ -22,7 +22,7 @@ export function SectionCard({
 }) {
   return (
     <section
-      className={cn("overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]", className)}
+      className={cn("overflow-hidden rounded-xl border border-border", className)}
     >
       <div
         className={cn(
