@@ -297,7 +297,7 @@ own_web_publishes_port() {
 if port_listening "${PUBLIC_PORT}" && ! own_web_publishes_port "${PUBLIC_PORT}"; then
   die "Host port ${PUBLIC_PORT} is already in use, so nginx cannot bind it.
   On a development machine this is usually the local stack: docker compose -f docker-compose.yml stop nginx
-  Otherwise stop the other listener (host nginx, Apache) or pick another port: ./deploy.sh --port 8080 --origin http://localhost:8080"
+  Otherwise stop the other listener (host nginx, Apache) or pick another port: ./deploy.sh --port 8090 --origin http://localhost:8090"
 fi
 
 if [[ -n "${TLS_DOMAIN}" ]]; then
