@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -42,7 +42,7 @@
     --input: 158 18% 88%;
     --ring: 158 70% 36%;
 
-    --radius: 1rem;
+    --radius: 0.75rem;
 
     --chart-1: 158 70% 40%;
     --chart-2: 200 80% 48%;
@@ -55,10 +55,10 @@
     --gradient-gold: linear-gradient(135deg, hsl(38 92% 52%), hsl(28 90% 54%));
     --gradient-hero: linear-gradient(135deg, hsl(200 40% 14%) 0%, hsl(168 55% 22%) 100%);
 
-    --shadow-sm: 0 1px 2px hsl(200 30% 12% / 0.06);
-    --shadow-card: 0 4px 24px -8px hsl(168 40% 20% / 0.12);
-    --shadow-elevated: 0 16px 48px -16px hsl(168 40% 20% / 0.24);
-    --shadow-glow: 0 0 40px -8px hsl(158 72% 46% / 0.5);
+    --shadow-sm: 0 1px 2px hsl(200 30% 12% / 0.04);
+    --shadow-card: 0 1px 3px hsl(200 30% 12% / 0.04);
+    --shadow-elevated: 0 12px 32px -12px hsl(168 40% 20% / 0.16);
+    --shadow-glow: 0 0 0 0 transparent;
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 200 20% 30%;
@@ -119,9 +119,9 @@
     --gradient-hero: linear-gradient(135deg, hsl(200 45% 10%) 0%, hsl(168 55% 16%) 100%);
 
     --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.3);
-    --shadow-card: 0 4px 24px -8px hsl(0 0% 0% / 0.45);
-    --shadow-elevated: 0 16px 48px -16px hsl(0 0% 0% / 0.6);
-    --shadow-glow: 0 0 40px -8px hsl(158 72% 56% / 0.4);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 12px 32px -12px hsl(0 0% 0% / 0.6);
+    --shadow-glow: 0 0 0 0 transparent;
 
     --sidebar-background: 200 34% 10%;
     --sidebar-foreground: 160 16% 80%;
@@ -146,7 +146,7 @@
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Sora', 'Inter', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 }
 
@@ -155,7 +155,7 @@
     @apply bg-card/80 backdrop-blur-xl border border-border/60;
   }
   .stat-card {
-    @apply rounded-2xl bg-card border border-border p-5 shadow-[var(--shadow-card)] transition-all duration-300 hover:shadow-[var(--shadow-elevated)] hover:-translate-y-0.5;
+    @apply rounded-xl bg-card border border-border p-5;
   }
   .gradient-text {
     @apply bg-clip-text text-transparent;

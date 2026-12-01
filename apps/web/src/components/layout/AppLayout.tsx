@@ -21,6 +21,7 @@ import {
   CalendarClock,
   FileSpreadsheet,
   ChevronDown,
+  ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -137,7 +138,7 @@ function NavList({
     active === item.id && (!item.calculatorType || item.calculatorType === activeCalculator);
 
   return (
-    <nav className="flex flex-col gap-1 px-3 py-4" aria-label="Main">
+    <nav className="flex flex-col gap-0.5 px-4 py-4" aria-label="Main">
       {NAV_SECTIONS.map((section) => {
         const items = section.items.filter((n) => !(hideSetup && n.id === "setup"));
         if (!items.length) return null;
@@ -145,17 +146,22 @@ function NavList({
         const containsActive = items.some(isItemActive);
         const buttonClass = (on: boolean) =>
           cn(
-            "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+            "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
             on
-              ? "bg-primary text-primary-foreground shadow-[var(--shadow-glow)]"
-              : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+              ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
+              : "text-sidebar-foreground hover:bg-muted",
           );
 
         const [only] = items;
         if (items.length === 1 && only) {
           return (
-            <button key={section.label} onClick={() => onSelect(only.id, only.calculatorType)} className={buttonClass(isItemActive(only))}>
-              <SectionIcon className="h-[18px] w-[18px]" />
+            <button
+              key={section.label}
+              onClick={() => onSelect(only.id, only.calculatorType)}
+              aria-current={isItemActive(only) ? "page" : undefined}
+              className={buttonClass(isItemActive(only))}
+            >
+              <SectionIcon className={cn("h-[18px] w-[18px]", isItemActive(only) ? "text-primary" : "text-muted-foreground")} />
               {section.label}
             </button>
           );
@@ -168,20 +174,21 @@ function NavList({
               aria-expanded={open}
               onClick={() => setOpenSections((prev) => ({ ...prev, [section.label]: !open }))}
               className={cn(
-                "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
-                containsActive ? "text-primary" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted",
+                containsActive ? "font-semibold text-foreground" : "text-sidebar-foreground",
               )}
             >
-              <SectionIcon className="h-[18px] w-[18px]" />
+              <SectionIcon className={cn("h-[18px] w-[18px]", containsActive ? "text-primary" : "text-muted-foreground")} />
               <span className="flex-1 text-left">{section.label}</span>
-              <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
+              <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", open && "rotate-180")} />
             </button>
             {open && (
-              <div className="ml-4 mt-1 flex flex-col gap-1 border-l border-sidebar-border pl-3">
+              <div className="ml-[21px] mt-0.5 flex flex-col gap-0.5 border-l border-sidebar-border pl-3">
                 {items.map((item) => (
                   <button
                     key={`${item.id}-${item.calculatorType ?? item.label}`}
                     onClick={() => onSelect(item.id, item.calculatorType)}
+                    aria-current={isItemActive(item) ? "page" : undefined}
                     className={buttonClass(isItemActive(item))}
                   >
                     {item.label}
@@ -198,14 +205,11 @@ function NavList({
 
 function Brand() {
   return (
-    <div className="flex items-center gap-3 px-5 py-5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary shadow-[var(--shadow-glow)]">
-        <Gem className="h-5 w-5 text-primary-foreground" />
+    <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-6">
+      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+        <Gem className="h-4 w-4 text-primary-foreground" />
       </div>
-      <div className="leading-tight">
-        <p className="font-display text-base font-bold">Freedom Planner</p>
-        <p className="text-xs text-muted-foreground">Wealth & FIRE Suite</p>
-      </div>
+      <p className="text-lg font-bold tracking-tight text-primary">Freedom Planner</p>
     </div>
   );
 }
@@ -228,6 +232,8 @@ export function AppLayout({
   children: ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const section = NAV_SECTIONS.find((s) => s.items.length > 1 && s.items.some((item) => item.id === active))?.label;
+  const crumbs = ["Home", ...(section && section !== "Home" ? [section] : []), ...(title !== "Home" ? [title] : [])];
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -245,11 +251,11 @@ export function AppLayout({
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-xl lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-border bg-card/90 px-4 backdrop-blur-xl lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" className="rounded-xl lg:hidden" aria-label="Open menu">
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-lg lg:hidden" aria-label="Open menu">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -269,10 +275,19 @@ export function AppLayout({
                 </div>
               </SheetContent>
             </Sheet>
-            <div className="min-w-0">
-              <h1 className="truncate font-display text-xl font-bold tracking-tight md:text-2xl">{title}</h1>
-              <p className="truncate text-sm text-muted-foreground">{description}</p>
-            </div>
+            <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-2 text-sm sm:flex">
+              {crumbs.map((crumb, index) => {
+                const last = index === crumbs.length - 1;
+                return (
+                  <span key={`${index}-${crumb}`} className="flex min-w-0 items-center gap-2">
+                    {index > 0 ? <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden /> : null}
+                    <span className={cn("truncate", last ? "font-medium text-foreground" : "text-muted-foreground")}>
+                      {crumb}
+                    </span>
+                  </span>
+                );
+              })}
+            </nav>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {actions}
@@ -281,7 +296,13 @@ export function AppLayout({
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+          </div>
+          {children}
+        </main>
       </div>
     </div>
   );

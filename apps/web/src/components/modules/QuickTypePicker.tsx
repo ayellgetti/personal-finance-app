@@ -28,7 +28,7 @@ export function WizardSaveButton({
   return (
     <Button
       type="button"
-      className="w-full gap-2 rounded-xl ring-2 ring-primary ring-offset-2 sm:w-40"
+      className="w-full gap-2 rounded-lg ring-2 ring-primary ring-offset-2 sm:w-40"
       onClick={onSave}
     >
       <Save className="h-4 w-4" /> {saveLabel}
@@ -50,13 +50,13 @@ export function QuickAddDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="gap-2 rounded-xl">
+        <Button className="gap-2 rounded-lg">
           <Plus className="h-4 w-4" /> {triggerLabel}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle className="font-display">{title}</DialogTitle>
+        <DialogHeader className="border-b border-border pb-4">
+          <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         {children}
@@ -102,15 +102,15 @@ export function QuickTypePicker<T extends string>({
               onClick={() => onSelect(item.value)}
               aria-pressed={active}
               className={cn(
-                "flex flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center transition",
+                "flex flex-col items-center gap-2 rounded-xl border bg-card px-2 py-3 text-center transition-colors",
                 active
-                  ? "border-primary bg-primary/5 shadow-[var(--shadow-card)]"
-                  : "border-border hover:border-primary/50 hover:shadow-[var(--shadow-card)]",
+                  ? "border-primary bg-sidebar-accent ring-1 ring-primary"
+                  : "border-border hover:border-primary/40 hover:bg-muted/50",
               )}
             >
               <span
                 className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-xl",
+                  "flex h-9 w-9 items-center justify-center rounded-lg",
                   active ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary",
                 )}
               >
@@ -124,9 +124,9 @@ export function QuickTypePicker<T extends string>({
           <button
             type="button"
             onClick={() => setShowAll((s) => !s)}
-            className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-muted/40 p-3 text-center transition hover:border-primary/50"
+            className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-card px-2 py-3 text-center text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted/50"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-background text-muted-foreground">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
               {showAll ? <ChevronUp className="h-5 w-5" /> : <MoreHorizontal className="h-5 w-5" />}
             </span>
             <span className="text-xs font-medium">{showAll ? "Less" : "More"}</span>

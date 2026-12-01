@@ -127,7 +127,7 @@ export const IncomeQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<Ne
   const SelectedIcon = type ? (ALL_TILES.find((t) => t.value === type)?.icon ?? Plus) : Plus;
 
   return (
-    <div className="space-y-4 rounded-xl border border-dashed border-border p-4">
+    <div className="space-y-5">
       <QuickTypePicker
         prompt="What income do you want to add?"
         hint="Pick a source, then enter the monthly amount."
@@ -138,7 +138,7 @@ export const IncomeQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<Ne
       />
 
       {type && (
-        <div className="space-y-4 rounded-xl border border-border bg-background/40 p-4">
+        <div className="space-y-4 rounded-xl border border-border bg-muted/30 p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -185,7 +185,7 @@ export const IncomeQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<Ne
             {dualActions ? (
               <WizardSaveButton onSave={() => void saveDraft()} saveLabel="Save" />
             ) : (
-              <Button className="gap-2 rounded-xl sm:w-40" onClick={add}>
+              <Button className="gap-2 rounded-lg sm:w-40" onClick={add}>
                 <Plus className="h-4 w-4" /> Add Income
               </Button>
             )}

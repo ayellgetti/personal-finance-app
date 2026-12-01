@@ -38,9 +38,9 @@ export function UserMenu({ onProfile }: { onProfile: () => void }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full" aria-label="Account menu">
-          <Avatar className="h-9 w-9 border border-border">
-            <AvatarFallback className="bg-primary/15 text-xs font-bold text-primary">
+        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full" aria-label="Account menu">
+          <Avatar className="h-9 w-9">
+            <AvatarFallback className="bg-secondary text-xs font-bold text-primary">
               {initials(user.name)}
             </AvatarFallback>
           </Avatar>

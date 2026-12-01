@@ -141,7 +141,7 @@ export const InvestmentQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProp
     const SelectedIcon = type ? (ALL_TILES.find((t) => t.value === type)?.icon ?? Plus) : Plus;
 
     return (
-      <div className="space-y-4 rounded-xl border border-dashed border-border p-4">
+      <div className="space-y-5">
         <QuickTypePicker
           prompt="What investment do you want to add?"
           hint="Pick a type, then enter current value and SIP."
@@ -152,7 +152,7 @@ export const InvestmentQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProp
         />
 
         {type && (
-          <div className="space-y-4 rounded-xl border border-border bg-background/40 p-4">
+          <div className="space-y-4 rounded-xl border border-border bg-muted/30 p-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -281,7 +281,7 @@ export const InvestmentQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProp
             {dualActions ? (
               <WizardSaveButton onSave={() => void saveDraft()} saveLabel="Save" />
             ) : (
-              <Button className="gap-2 rounded-xl" onClick={add}>
+              <Button className="gap-2 rounded-lg" onClick={add}>
                 <Plus className="h-4 w-4" /> Add Investment
               </Button>
             )}

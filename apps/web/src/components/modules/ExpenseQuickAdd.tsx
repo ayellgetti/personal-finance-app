@@ -126,7 +126,7 @@ export const ExpenseQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<N
   const SelectedIcon = category ? CAT_ICON[category] : Plus;
 
   return (
-    <div className="space-y-4 rounded-xl border border-dashed border-border p-4">
+    <div className="space-y-5">
       <div>
         <p className="text-sm font-medium">What do you want to add?</p>
         <p className="text-xs text-muted-foreground">Pick a category, then enter the amount.</p>
@@ -143,15 +143,15 @@ export const ExpenseQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<N
               onClick={() => select(c)}
               aria-pressed={active}
               className={cn(
-                "flex flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center transition",
+                "flex flex-col items-center gap-2 rounded-xl border bg-card px-2 py-3 text-center transition-colors",
                 active
-                  ? "border-primary bg-primary/5 shadow-[var(--shadow-card)]"
-                  : "border-border hover:border-primary/50 hover:shadow-[var(--shadow-card)]",
+                  ? "border-primary bg-sidebar-accent ring-1 ring-primary"
+                  : "border-border hover:border-primary/40 hover:bg-muted/50",
               )}
             >
               <span
                 className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-xl",
+                  "flex h-9 w-9 items-center justify-center rounded-lg",
                   active ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary",
                 )}
               >
@@ -164,9 +164,9 @@ export const ExpenseQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<N
         <button
           type="button"
           onClick={() => setShowAll((s) => !s)}
-          className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-muted/40 p-3 text-center transition hover:border-primary/50"
+          className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-card px-2 py-3 text-center text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted/50"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-background text-muted-foreground">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
             {showAll ? <ChevronUp className="h-5 w-5" /> : <MoreHorizontal className="h-5 w-5" />}
           </span>
           <span className="text-xs font-medium">{showAll ? "Less" : "More"}</span>
@@ -174,7 +174,7 @@ export const ExpenseQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<N
       </div>
 
       {category && (
-        <div className="space-y-4 rounded-xl border border-border bg-background/40 p-4">
+        <div className="space-y-4 rounded-xl border border-border bg-muted/30 p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -219,7 +219,7 @@ export const ExpenseQuickAdd = forwardRef<SetupDraftHandle, SetupQuickAddProps<N
             {dualActions ? (
               <WizardSaveButton onSave={() => void saveDraft()} saveLabel="Save" />
             ) : (
-              <Button className="gap-2 rounded-xl sm:w-40" onClick={() => void add()}>
+              <Button className="gap-2 rounded-lg sm:w-40" onClick={() => void add()}>
                 <Plus className="h-4 w-4" /> Add Expense
               </Button>
             )}
