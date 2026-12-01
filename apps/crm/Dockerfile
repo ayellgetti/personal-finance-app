@@ -25,5 +25,5 @@ RUN pnpm install --frozen-lockfile --filter crm... \
 COPY apps/crm apps/crm
 
 WORKDIR /app/apps/crm
-EXPOSE 8082
-CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "8082"]
+EXPOSE 8084
+CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "8084"]

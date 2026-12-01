@@ -11,7 +11,7 @@ const allowedHosts = (process.env.VITE_DEV_ALLOWED_HOSTS ?? "mweb.local.uat")
 export default defineConfig({
   server: {
     host: "::",
-    port: 8086,
+    port: 8083,
     allowedHosts,
     hmr: {
       overlay: false,

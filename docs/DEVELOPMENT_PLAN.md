@@ -311,7 +311,7 @@ cross-app source imports.
 Bottom tabs are Home, My Plan, Wealth, Goals, and Advisor, with Profile in the header. Home
 uses `GET /api/planner/report`; entity screens persist API-backed records only
 through their existing endpoints. Secondary tools live in the drawer. The PWA runs
-on port `8086` at `mweb.local.uat`, uses `fp-*` session keys, and keeps the same
+on port `8083` at `mweb.local.uat`, uses `fp-*` session keys, and keeps the same
 safe-area, service-worker, and runtime-environment conventions as `apps/mobile`.
 
 Deliver incrementally: workspace/auth shell → six-section navigation and finance
@@ -421,7 +421,7 @@ If a Track C item is approved, implement **that item only**, keep the current `/
 
 ```text
 React web (:5173)     Freedom Planner
-apps/crm (:8082)      Sales CRM UI
+apps/crm (:8084)      Sales CRM UI
     → API client (/api proxy)
 Express API (:5001)
     → middleware (requestId, auth, validate, errors)
@@ -477,7 +477,7 @@ Prisma `Crm*` + Role/Permission models and migration `20260904074646_sales_crm`;
 
 **Status: COMPLETED**
 
-Vite app on port **8082**, login / forgot-password, AppLayout, `GET /api/crm/me`, admin nav hidden without `crm.users.read` / `crm.roles.read`, Docker/nginx/CORS examples. Pipeline/work/admin screens land in D3–D8. Public use-case HTML pages (no auth, finance `/guide` pattern): `/banquet`, `/real-estate`, `/freedom`. The banquet intake form, handover checklist and order list moved to the banquet-eternity website; the enquiry form still posts to `POST /api/crm/public/enquiries`. Public travel intake form (no auth): `/travel-enquiry` → the same endpoint with `kind: "travel"`. Freedom Planner (`apps/web`) and Sales CRM (`apps/crm`) are installable PWAs (standalone shell cache, no `/api` cache); the marketing site is not.
+Vite app on port **8084**, login / forgot-password, AppLayout, `GET /api/crm/me`, admin nav hidden without `crm.users.read` / `crm.roles.read`, Docker/nginx/CORS examples. Pipeline/work/admin screens land in D3–D8. Public use-case HTML pages (no auth, finance `/guide` pattern): `/banquet`, `/real-estate`, `/freedom`. The banquet intake form, handover checklist and order list moved to the banquet-eternity website; the enquiry form still posts to `POST /api/crm/public/enquiries`. Public travel intake form (no auth): `/travel-enquiry` → the same endpoint with `kind: "travel"`. Freedom Planner (`apps/web`) and Sales CRM (`apps/crm`) are installable PWAs (standalone shell cache, no `/api` cache); the marketing site is not.
 
 **Validate:** `pnpm --filter crm test` (12 passing), `pnpm --filter crm typecheck`, `pnpm --filter crm lint`.
 

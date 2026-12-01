@@ -112,9 +112,9 @@ Env examples: root `.env.example` (Compose / `.env.dev`) and `apps/api/.env.exam
 | --- | --- | --- |
 | Web | `apps/web` | Authenticated Freedom Planner UI (`8081` in Compose) |
 | Website | `apps/website` | Public marketing site (`8080`); links into the product via `VITE_APP_URL` |
-| CRM | `apps/crm` | Sales CRM UI (`8082`). Production Compose also runs extra copies for travel and banquet. Dashboard, pipeline, tasks, calendar, users/roles. Public pages (no auth): walkthroughs `/banquet`, `/real-estate`, `/freedom` and travel intake `/travel-enquiry`. |
+| CRM | `apps/crm` | Sales CRM UI (`8084`). Production Compose also runs extra copies for travel and banquet. Dashboard, pipeline, tasks, calendar, users/roles. Public pages (no auth): walkthroughs `/banquet`, `/real-estate`, `/freedom` and travel intake `/travel-enquiry`. |
 | Mobile | `apps/mobile` | CRM Mobile UI (`8085`); phone-first shell over the same `/api/crm`. Sticky header (menu drawer, profile, and a plus-circle quick add on Home only) and a five-tab bottom nav: Home, Enquiries, Calendar, Booked, Payments. Contacts stays in the drawer. No public pages. |
-| Mobile FP | `apps/mobile-fp` | Freedom Planner Mobile PWA (`8086`); bottom tabs Home, My Plan, Wealth, Goals, and Advisor, with Profile in the header. Uses existing `/api` finance routes and `requireAuth`, never CRM permissions. |
+| Mobile FP | `apps/mobile-fp` | Freedom Planner Mobile PWA (`8083`); bottom tabs Home, My Plan, Wealth, Goals, and Advisor, with Profile in the header. Uses existing `/api` finance routes and `requireAuth`, never CRM permissions. |
 | API | `apps/api` | Express backend (`5001`), Swagger `/docs`; finance + `/api/crm` |
 
 Do not import source between applications. `apps/mobile-fp` keeps its own API, auth, finance remote, and UI code while following the established contracts.
@@ -571,7 +571,7 @@ Express (:5001)
 
 AWS (`docker-compose.prod.yml`): nginx serves the built SPA and proxies `/api` to Express (port 80, and 443 when `TLS_DOMAIN` is set). Postgres and Redis stay on the Compose network. See `docs/AWS_DEPLOY.md`.
 
-Local `docker-compose.dev.yml` runs one CRM on `8082` / `crm.local.uat`, sharing `${POSTGRES_DB}` with finance. CRM Mobile runs on `8085` / `mcrm.local.uat`; Freedom Planner Mobile runs on `8086` / `mweb.local.uat`. Both use the main `api` process and database.
+Local `docker-compose.dev.yml` runs one CRM on `8084` / `crm.local.uat`, sharing `${POSTGRES_DB}` with finance. CRM Mobile runs on `8085` / `mcrm.local.uat`; Freedom Planner Mobile runs on `8083` / `mweb.local.uat`. Both use the main `api` process and database.
 
 Production (`docker-compose.prod.yml`) adds two extra CRM instances (same `apps/crm` UI, extra API processes): `https://crm.myfinancefreedom.com` (shared finance DB), `https://travel.myfinancefreedom.com` (`travel_crm`), `https://banquet.myfinancefreedom.com` (`banque_crm`). CRM Mobile is `https://mcrm.myfinancefreedom.com` and its `/api` traffic goes to `api-banque` (`banque_crm`), the same database as the banquet CRM. Freedom Planner Mobile is `https://mweb.myfinancefreedom.com` and still uses the main API. Point those hostnames at the Elastic IP and expand the Let's Encrypt cert (`./docker-certbot.sh`) before nginx will serve HTTPS for the new names.
 

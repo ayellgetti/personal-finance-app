@@ -330,7 +330,7 @@ never import another app's source) and namespaces its session keys
 `mobile-access-token` / `mobile-refresh-token` / `mobile-user` so both apps can
 run on the same host.
 
-`apps/mobile-fp` is the phone-first Freedom Planner PWA on port 8086. The column
+`apps/mobile-fp` is the phone-first Freedom Planner PWA on port 8083. The column
 grows with the screen and stops at tablet width. Bottom
 tabs are Home, My Plan, Wealth, Goals, and Advisor, with Profile in the header.
 It uses the existing finance endpoints with `requireAuth` only, stores sessions
@@ -620,7 +620,7 @@ Do not use `--no-verify` as normal workflow if hooks are added later.
 
 Keep production images lean. Do not run as root in production images when changing Dockerfiles, where practical.
 
-Local Postgres is **5433** on the host (**5432** in `docker-compose.dev.yml`). Redis **6379**. API **5001**. Marketing website **8080**. Web **8081** (Compose) / **5173** (host Vite). Sales CRM **8082**. CRM Mobile **8085**. Freedom Planner Mobile **8086**. Local Compose does not run the travel or banquet CRM copies. Production Compose reuses `apps/crm` and a second API process against a separate Postgres database for those; do not add `tenantId` or copy the CRM app.
+Local Postgres is **5433** on the host (**5432** in `docker-compose.dev.yml`). Redis **6379**. API **5001**. Marketing website **8080**. Web **8081** (Compose) / **5173** (host Vite). Freedom Planner Mobile **8083**. Sales CRM **8084**. CRM Mobile **8085**. Local Compose does not run the travel or banquet CRM copies. Production Compose reuses `apps/crm` and a second API process against a separate Postgres database for those; do not add `tenantId` or copy the CRM app.
 
 Every app Dockerfile copies **all** workspace manifests before `pnpm install --frozen-lockfile`, because pnpm validates the lockfile against every workspace member. Adding an app means adding its `COPY apps/<name>/package.json` line to each existing Dockerfile too.
 

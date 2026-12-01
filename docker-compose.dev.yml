@@ -19,7 +19,7 @@ x-api-healthcheck: &api-healthcheck
   start_period: 20s
 
 x-crm-healthcheck: &crm-healthcheck
-  test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8082/"]
+  test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8084/"]
   interval: 10s
   timeout: 5s
   retries: 5
@@ -33,7 +33,7 @@ x-mobile-healthcheck: &mobile-healthcheck
   start_period: 30s
 
 x-mobile-fp-healthcheck: &mobile-fp-healthcheck
-  test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8086/"]
+  test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8083/"]
   interval: 10s
   timeout: 5s
   retries: 5
@@ -219,7 +219,7 @@ services:
       VITE_DEV_ALLOWED_HOSTS: ${VITE_CRM_DEV_ALLOWED_HOSTS:-crm.local.uat,localhost}
       VITE_DEV_POLLING: ${VITE_DEV_POLLING:-}
     ports:
-      - "8082:8082"
+      - "8084:8084"
     volumes:
       - ./apps/crm:/app/apps/crm
       - /app/apps/crm/node_modules
@@ -263,7 +263,7 @@ services:
       VITE_DEV_ALLOWED_HOSTS: ${VITE_MOBILE_FP_DEV_ALLOWED_HOSTS:-mweb.local.uat,localhost}
       VITE_DEV_POLLING: ${VITE_DEV_POLLING:-}
     ports:
-      - "8086:8086"
+      - "8083:8083"
     volumes:
       - ./apps/mobile-fp:/app/apps/mobile-fp
       - /app/apps/mobile-fp/node_modules

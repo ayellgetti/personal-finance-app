@@ -25,5 +25,5 @@ RUN pnpm install --frozen-lockfile --filter mobile-fp... \
 COPY apps/mobile-fp apps/mobile-fp
 
 WORKDIR /app/apps/mobile-fp
-EXPOSE 8086
-CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "8086"]
+EXPOSE 8083
+CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "8083"]

@@ -11,7 +11,7 @@ const allowedHosts = (process.env.VITE_DEV_ALLOWED_HOSTS ?? "crm.local.uat")
 export default defineConfig({
   server: {
     host: "::",
-    port: 8082,
+    port: 8084,
     allowedHosts,
     hmr: {
       overlay: false,
