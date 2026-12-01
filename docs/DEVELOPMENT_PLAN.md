@@ -372,6 +372,16 @@ Open P0 work (needs a human or backend): CA review of section references against
 - Security: token is 32 random bytes (43 characters); only its SHA-256 hash is stored; unknown, expired and revoked tokens all return the same 404; responses are `no-store` and `noindex`; the page sends no referrer; expected 4xx answers on the public route are not written to `FailureLog` (otherwise random URLs could grow that table). **The repo has no rate limiting**; guessing a 256-bit token is not feasible, but request volume is unbounded. This is the one finance route without `requireAuth`, recorded in CLAUDE.md section 24 for approval.
 - Not done: editing a link after creation, per-link view-only PDF, email or WhatsApp sending, mobile Freedom Planner (`apps/mobile-fp`) sharing.
 
+### Phase B10 — Desktop Freedom Planner layout refresh
+
+**Status: COMPLETED** (frontend only, `apps/web`; no API, Prisma, OpenAPI, envelope, or dependency changes)
+
+Applied the Phase D12 CRM layout structure to the desktop Freedom Planner while keeping its green theme. Inter is used for all text, the radius is smaller, and cards are flat (no glow or hover lift). The sidebar has a compact brand and a soft green active row with muted icons. The header shows a `Home › section › page` breadcrumb, an outlined theme toggle, and the avatar menu; the page title and description moved to the top of the content area. Tables have a gray header row and tighter cells, and card titles default to `text-base`. All dialogs use a lighter blurred overlay, the card background, and a larger close button. The six quick-entry popups (income, expense, loan, investment, insurance, goal) drop their dashed outer frame and use flatter source tiles with a soft selected state.
+
+Decisions: green stays as the Freedom Planner brand (`apps/mobile-fp` uses the same tokens), so only structure was copied from the CRM; no `ModulePage` or page-header context, because `AppLayout` already receives each screen's title; no change-password menu item.
+
+**Validate (2026-12-02):** `apps/web` `tsc --noEmit` — exit 0. ESLint on the changed files — clean (the workspace `pnpm --filter web lint` already reported 13 errors and 19 warnings before this change). `pnpm --filter web test` — 43 files, 188 tests, all passing. The Income page and the Quick Income Entry popup were checked at 1440px in a browser; dark mode and the other five popups were not checked by eye.
+
 # Track C — Engineering platform (optional)
 
 **Status: NOT STARTED** (entire track)
