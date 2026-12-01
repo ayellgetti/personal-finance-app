@@ -1,7 +1,15 @@
 /** @vitest-environment jsdom */
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { toLocalDateKey } from "@/lib/crm/display";
 import TravelEnquiry from "./TravelEnquiry";
+
+// The form rejects past dates, so pick trip dates relative to today instead of hard-coding them.
+function localDateInDays(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return toLocalDateKey(date);
+}
 
 const submitPublicEnquiry = vi.fn();
 
@@ -23,6 +31,8 @@ describe("Travel public enquiry form", () => {
   });
 
   it("submits a public travel enquiry payload", async () => {
+    const departureDate = localDateInDays(30);
+    const returnDate = localDateInDays(37);
     submitPublicEnquiry.mockResolvedValue(undefined);
     render(<TravelEnquiry />);
 
@@ -30,8 +40,8 @@ describe("Travel public enquiry form", () => {
     fireEvent.change(screen.getByLabelText(/Phone number/), { target: { value: "9123456780" } });
     fireEvent.change(screen.getByLabelText(/Trip type/), { target: { value: "Honeymoon" } });
     fireEvent.change(screen.getByLabelText(/^Destination/), { target: { value: "Kerala" } });
-    fireEvent.change(screen.getByLabelText(/Departure date/), { target: { value: "2026-11-01" } });
-    fireEvent.change(screen.getByLabelText(/Return date/), { target: { value: "2026-11-08" } });
+    fireEvent.change(screen.getByLabelText(/Departure date/), { target: { value: departureDate } });
+    fireEvent.change(screen.getByLabelText(/Return date/), { target: { value: returnDate } });
     fireEvent.change(screen.getByLabelText(/Number of travelers/), { target: { value: "2" } });
     fireEvent.change(screen.getByLabelText(/How did they find us/), { target: { value: "Instagram" } });
     fireEvent.change(screen.getByLabelText(/^Notes$/), { target: { value: "Prefer houseboat one night" } });
@@ -44,8 +54,8 @@ describe("Travel public enquiry form", () => {
         mobile: "9123456780",
         tripType: "Honeymoon",
         destination: "Kerala",
-        departureDate: "2026-11-01",
-        returnDate: "2026-11-08",
+        departureDate,
+        returnDate,
         travelerCount: 2,
         source: "Instagram",
         notes: "Prefer houseboat one night",
