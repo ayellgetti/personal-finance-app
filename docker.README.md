@@ -3,11 +3,11 @@
 Both compose files build a service named `web`. Without `-p`, Compose derives the
 project name from this directory (`example`) and tags the built image
 `example-web` in both cases — but `docker-compose.dev.yml` builds
-`apps/web/Dockerfile` (Vite dev server on 8080) while `docker-compose.prod.yml`
+`apps/web/Dockerfile` (Vite dev server on 8081) while `docker-compose.prod.yml`
 builds `apps/web/Dockerfile.prod` (nginx serving a static build on 80).
 
 So a prod build run here silently overwrites the dev image. The dev stack then
-starts a container that never listens on 8080, its healthcheck fails, and
+starts a container that never listens on 8081, its healthcheck fails, and
 `docker-nginx` never starts because it depends on `web` being healthy — which
 takes down `local.uat`, `www.local.uat`, and `web.local.uat`.
 

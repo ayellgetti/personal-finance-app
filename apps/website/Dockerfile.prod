@@ -23,7 +23,7 @@ RUN pnpm install --frozen-lockfile --filter website... \
 COPY packages/tsconfig packages/tsconfig
 COPY apps/website apps/website
 WORKDIR /app/apps/website
-ARG VITE_APP_URL=http://localhost:8080
+ARG VITE_APP_URL=http://localhost:8081
 ENV VITE_APP_URL=$VITE_APP_URL
 RUN pnpm build
 

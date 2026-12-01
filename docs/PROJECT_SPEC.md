@@ -110,8 +110,8 @@ Env examples: root `.env.example` (Compose / `.env.dev`) and `apps/api/.env.exam
 
 | App | Path | Role |
 | --- | --- | --- |
-| Web | `apps/web` | Authenticated Freedom Planner UI (`8080` in Compose) |
-| Website | `apps/website` | Public marketing site (`8081`); links into the product via `VITE_APP_URL` |
+| Web | `apps/web` | Authenticated Freedom Planner UI (`8081` in Compose) |
+| Website | `apps/website` | Public marketing site (`8080`); links into the product via `VITE_APP_URL` |
 | CRM | `apps/crm` | Sales CRM UI (`8082`). Production Compose also runs extra copies for travel and banquet. Dashboard, pipeline, tasks, calendar, users/roles. Public pages (no auth): walkthroughs `/banquet`, `/real-estate`, `/freedom` and travel intake `/travel-enquiry`. |
 | Mobile | `apps/mobile` | CRM Mobile UI (`8085`); phone-first shell over the same `/api/crm`. Sticky header (menu drawer, profile, and a plus-circle quick add on Home only) and a five-tab bottom nav: Home, Enquiries, Calendar, Booked, Payments. Contacts stays in the drawer. No public pages. |
 | Mobile FP | `apps/mobile-fp` | Freedom Planner Mobile PWA (`8086`); bottom tabs Home, My Plan, Wealth, Goals, and Advisor, with Profile in the header. Uses existing `/api` finance routes and `requireAuth`, never CRM permissions. |

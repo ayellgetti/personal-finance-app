@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 /** Product app origin (login / dashboard). Not this marketing site. */
 export function appUrl(path = "/"): string {
-  const base = (import.meta.env.VITE_APP_URL ?? "http://localhost:8080").replace(/\/$/, "");
+  const base = (import.meta.env.VITE_APP_URL ?? "http://localhost:8081").replace(/\/$/, "");
   const suffix = path.startsWith("/") ? path : `/${path}`;
   return `${base}${suffix}`;
 }

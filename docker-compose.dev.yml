@@ -168,7 +168,7 @@ services:
       # and that overwrites the value from env_file.
       VITE_API_PROXY: ${VITE_API_PROXY:-http://api:5001}
     ports:
-      - "8080:8080"
+      - "8081:8081"
     volumes:
       # Source is bind mounted so edits hot reload without an image rebuild.
       # The anonymous volume keeps the image's Linux-built node_modules.
@@ -178,7 +178,7 @@ services:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/"]
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8081/"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -195,12 +195,12 @@ services:
       VITE_DEV_ALLOWED_HOSTS: ${VITE_DEV_ALLOWED_HOSTS:-local.uat,www.local.uat,website.local.uat,web.local.uat,localhost}
       VITE_DEV_POLLING: ${VITE_DEV_POLLING:-}
     ports:
-      - "8081:8081"
+      - "8080:8080"
     volumes:
       - ./apps/website:/app/apps/website
       - /app/apps/website/node_modules
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8081/"]
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/"]
       interval: 10s
       timeout: 5s
       retries: 5

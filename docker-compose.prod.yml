@@ -235,7 +235,7 @@ services:
     env_file:
       - ./.env.prod
     ports:
-      - "8080:80"
+      - "8081:80"
     depends_on:
       api:
         condition: service_healthy
@@ -255,7 +255,7 @@ services:
     container_name: docker-website
     restart: unless-stopped
     ports:
-      - "8081:80"
+      - "8080:80"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/"]
       interval: 10s

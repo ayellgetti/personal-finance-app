@@ -10,7 +10,7 @@ const allowedHosts = (process.env.VITE_DEV_ALLOWED_HOSTS ?? "local.uat,www.local
 export default defineConfig({
   server: {
     host: "::",
-    port: 8081,
+    port: 8080,
     allowedHosts,
     watch: process.env.VITE_DEV_POLLING ? { usePolling: true, interval: 300 } : undefined,
   },
