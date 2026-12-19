@@ -13,7 +13,7 @@ import type {
 } from "../models/index";
 import { fakeCrud } from "./crm-test-utils";
 
-const DUE_DATE = new Date("2026-10-01T12:00:00.000Z");
+const DUE_DATE = new Date("2099-10-01T12:00:00.000Z");
 
 /** Date-only strings parse as UTC midnight, so use tomorrow's local day. */
 function futureDueDateKey(): string {
@@ -73,8 +73,8 @@ type FakeClient = {
   updatedBy?: string;
 };
 
-const BOOKING_START = new Date("2026-12-12T10:30:00.000Z");
-const BOOKING_END = new Date("2026-12-12T17:30:00.000Z");
+const BOOKING_START = new Date("2099-12-12T10:30:00.000Z");
+const BOOKING_END = new Date("2099-12-12T17:30:00.000Z");
 
 function setup(contactSeed: FakeContact[] = [], enquirySeed: FakeEnquiry[] = []) {
   const contacts = fakeCrud("contact", contactSeed);
@@ -180,7 +180,7 @@ test("status open lists every enquiry that is not closed", async () => {
   const { service } = setup([
     { id: "c-1", name: "Ada", mobile: "111", type: "lead", isActive: 1 },
   ]);
-  const dueDate = new Date("2026-12-01T12:00:00.000Z");
+  const dueDate = new Date("2099-12-01T12:00:00.000Z");
   const open = await service.create("user-1", {
     contactId: "c-1",
     title: "Still talking",
@@ -335,7 +335,7 @@ test("convert accepts a slot instead of an end datetime", async () => {
     dueDate: DUE_DATE,
   });
   const converted = await service.convert("user-1", enquiry.id, {
-    startsAt: new Date("2026-12-12T03:00:00.000Z"),
+    startsAt: new Date("2099-12-12T03:00:00.000Z"),
     slot: "evening",
   });
   assert.equal(converted.event.slot, "evening");
