@@ -79,6 +79,9 @@ const envSchema = z.object({
   CRM_COMPANY_CONTACT_NAME: optionalString,
   CRM_COMPANY_CONTACT_MOBILE: optionalString,
   CRM_COMPANY_LOGO: optionalString,
+  CRM_ADMIN_EMAIL: optionalString.pipe(z.string().email().optional()),
+  CRM_ADMIN_PASSWORD: optionalString.pipe(z.string().min(12).max(72).optional()),
+  CRM_ADMIN_MOBILE: optionalString,
   UPLOAD_DIR: z.string().trim().min(1).default("uploads"),
   UPLOAD_MAX_FILE_SIZE_BYTES: z.coerce
     .number()

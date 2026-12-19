@@ -6,6 +6,8 @@ dist
 .env.dev
 .env.prod
 .env.prod.bkp
+# Database dumps hold password hashes and user data
+backups/
 *.log
 .DS_Store
 node_modules

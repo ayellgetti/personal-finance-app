@@ -45,6 +45,18 @@ Rebuild after API or web changes:
 
 Logs: `docker compose -f docker-compose.prod.yml logs -f api web`.
 
+### CRM admin
+
+No CRM admin password ships with the repo. Set these in `.env.prod` before deploying, then sign in and change the password:
+
+```text
+CRM_ADMIN_EMAIL=
+CRM_ADMIN_PASSWORD=
+CRM_ADMIN_MOBILE=
+```
+
+The password needs 12 to 72 characters. The API creates that admin at start (or restores the one disabled by migration `20261220000000_disable_default_crm_admin`) and never overwrites an existing password. All three production APIs read the same file, so each database gets it. Remove the password from `.env.prod` once the accounts exist.
+
 ## 3. HTTPS (Let's Encrypt)
 
 Terminate TLS in the production web container. `www` redirects to the apex host so `PUBLIC_ORIGIN` / CORS stay a single URL.

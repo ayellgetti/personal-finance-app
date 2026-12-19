@@ -59,8 +59,7 @@ docker compose -p personal-finance-prod stop
 ------------------------------------------------------------------------------------------
 
 
-Email: crm.admin@localhost.local
-Password: CrmAdmin#2026
+CRM admin: set CRM_ADMIN_EMAIL and CRM_ADMIN_PASSWORD in .env.dev, then restart the API.
 ------------------------------------------------------------------------------------------
 
 docker rm -f $(docker ps -aq)

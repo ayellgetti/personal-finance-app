@@ -40,6 +40,12 @@ export class Setting {
     from: env.TWILIO_FROM,
     defaultCountryCode: env.SMS_DEFAULT_COUNTRY_CODE,
   };
+  /** Optional CRM admin created at API start. See modules/sales-crm/rbac/env-admin.ts. */
+  readonly crmAdmin = {
+    email: env.CRM_ADMIN_EMAIL,
+    password: env.CRM_ADMIN_PASSWORD,
+    mobileNo: env.CRM_ADMIN_MOBILE,
+  };
   readonly upload = {
     directory: env.UPLOAD_DIR,
     maxFileSizeBytes: env.UPLOAD_MAX_FILE_SIZE_BYTES,

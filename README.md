@@ -7,7 +7,7 @@ pnpm + Turborepo monorepo with a TypeScript Express API, Vite React product app,
 - `apps/api` — Express API on port `5001` (Swagger UI at `http://localhost:5001/docs`)
 - `apps/web` — Product app (login, dashboard, planner). Vite on port `8081` in Compose (`5173` if you run Vite on the host). Walkthrough: `/guide`. Internal brief: `/why`. Course outline: `/course`
 - `apps/website` — Public marketing site only. No auth, no finance data. Vite on port `8080`. “Open the app” links to `VITE_APP_URL` (default `http://localhost:8081`)
-- `apps/crm` — Sales CRM UI. Vite on port `8084`. Login reuses `/api/auth`; session is `GET /api/crm/me`. Prefer the Vite `/api` proxy. Local/dev admin (migration `20260904093300_crm_admin_user`, not a production secret): `crm.admin@localhost.local` / `CrmAdmin#2026`. Public use-case walkthroughs (no login): `/banquet`, `/real-estate`, `/freedom`. The banquet enquiry form, handover checklist and order list moved to the banquet-eternity website; its enquiry still posts to `POST /api/crm/public/enquiries`. Public travel enquiry form (no login): `/travel-enquiry`. Production Compose runs extra copies of this same UI for travel and banquet, each with its own API process and Postgres database.
+- `apps/crm` — Sales CRM UI. Vite on port `8084`. Login reuses `/api/auth`; session is `GET /api/crm/me`. Prefer the Vite `/api` proxy. To get a local admin, set `CRM_ADMIN_PASSWORD` in `apps/api/.env` (`.env.dev` for Compose) and restart the API. Public use-case walkthroughs (no login): `/banquet`, `/real-estate`, `/freedom`. The banquet enquiry form, handover checklist and order list moved to the banquet-eternity website; its enquiry still posts to `POST /api/crm/public/enquiries`. Public travel enquiry form (no login): `/travel-enquiry`. Production Compose runs extra copies of this same UI for travel and banquet, each with its own API process and Postgres database.
 - `apps/mobile` — CRM Mobile UI. Vite on port `8085`. A phone-first companion over the same `/api/crm` endpoints and permissions as `apps/crm`: Home, Enquiries, Calendar, Booked, and Payments tabs; Profile in the header and Contacts in the drawer. Production `mcrm.myfinancefreedom.com` proxies `/api` to the banquet CRM (`api-banque` / `banque_crm`).
 - `apps/mobile-fp` — Freedom Planner Mobile PWA. Vite on port `8083`. Bottom tabs are Home, My Plan, Wealth, Goals, and Advisor; Profile sits in the header. Session storage uses the separate `fp-*` namespace.
 
@@ -71,10 +71,3 @@ Clients may supply their own `x-request-id`; otherwise the API generates a UUID.
 All handled HTTP errors (4xx and 5xx) are stored in PostgreSQL's `FailureLog`
 table with request, user, status, stack, and validation details. Structured
 request logs are also written to stdout/stderr for container log collection.
-
-
-
-{
-  "email": "akash.y@example.com",
-  "password": "AAbb12345$"
-}

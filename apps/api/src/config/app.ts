@@ -11,6 +11,7 @@ import { route } from "./route";
 import { middleware } from "./middleware";
 import { util } from "./util";
 import { messageScheduler } from "../modules/sales-crm/communications/message.scheduler";
+import { ensureEnvAdmin } from "../modules/sales-crm/rbac/env-admin";
 import { rbacService } from "../modules/sales-crm/rbac/rbac.service";
 
 export class App {
@@ -48,11 +49,14 @@ export class App {
 
     messageScheduler.start();
 
-    void rbacService.ensureCatalog("system").catch((error: unknown) => {
-      logger.error("CRM RBAC catalog bootstrap failed", {
-        message: error instanceof Error ? error.message : String(error),
+    void rbacService
+      .ensureCatalog("system")
+      .then(() => ensureEnvAdmin())
+      .catch((error: unknown) => {
+        logger.error("CRM RBAC bootstrap failed", {
+          message: error instanceof Error ? error.message : String(error),
+        });
       });
-    });
 
     util.registerProcessHandlers((signal: string, exitCode: number) =>
       this.shutdown(signal, exitCode),
