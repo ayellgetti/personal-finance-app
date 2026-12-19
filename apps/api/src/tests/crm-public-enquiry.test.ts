@@ -17,7 +17,7 @@ import type {
 } from "../models/index";
 import { fakeCrud } from "./crm-test-utils";
 
-const EVENT_DATE = new Date("2026-12-12T00:00:00.000Z");
+const EVENT_DATE = new Date("2099-12-12T00:00:00.000Z");
 
 type FakeContact = {
   id: string;
@@ -67,7 +67,7 @@ test("public enquiry schema accepts a banquet form payload", () => {
     name: "Priya Sharma",
     mobile: "9876543210",
     eventType: "Wedding",
-    eventDate: "2026-12-12",
+    eventDate: "2099-12-12",
     timeSlot: "evening",
     guestCount: 100,
     source: "WhatsApp",
@@ -104,8 +104,8 @@ test("public enquiry schema accepts a travel form payload", () => {
     mobile: "9123456780",
     tripType: "Honeymoon",
     destination: "Kerala",
-    departureDate: "2026-11-01",
-    returnDate: "2026-11-08",
+    departureDate: "2099-11-01",
+    returnDate: "2099-11-08",
     travelerCount: 2,
     source: "Instagram",
     budget: "₹1–2 lakh",
@@ -138,7 +138,7 @@ test("public enquiry creates a lead and stores structured notes", async () => {
   assert.equal(contacts.rows[0]?.type, "lead");
   assert.equal(contacts.rows[0]?.createdBy, "public");
   assert.equal(enquiries.rows.length, 1);
-  assert.equal(enquiries.rows[0]?.title, "2026-12-12 - Wedding - 100 - Priya Sharma");
+  assert.equal(enquiries.rows[0]?.title, "2099-12-12 - Wedding - 100 - Priya Sharma");
   assert.equal(enquiries.rows[0]?.source, "WhatsApp");
   assert.equal(enquiries.rows[0]?.status, "new");
   assert.match(String(enquiries.rows[0]?.notes), /Guests: 100/);
@@ -163,7 +163,7 @@ test("public enquiry reuses an existing contact with the same mobile", async () 
   assert.equal(contacts.rows.length, 1);
   assert.equal(contacts.rows[0]?.name, "Existing");
   assert.equal(enquiries.rows[0]?.contactId, "c-1");
-  assert.equal(enquiries.rows[0]?.title, "2026-12-12 - Birthday - 40 - Someone Else");
+  assert.equal(enquiries.rows[0]?.title, "2099-12-12 - Birthday - 40 - Someone Else");
 });
 
 test("public enquiry notes include optional banquet fields", () => {
@@ -200,7 +200,7 @@ test("public enquiry title is date, type, count, and client name", () => {
       guestCount: 100,
       source: "WhatsApp",
     }),
-    "2026-12-12 - Wedding - 100 - Priya Sharma",
+    "2099-12-12 - Wedding - 100 - Priya Sharma",
   );
 });
 
@@ -213,7 +213,7 @@ test("public travel enquiry creates a lead and stores trip notes", async () => {
     tripType: "Honeymoon",
     destination: "Kerala",
     departureDate: EVENT_DATE,
-    returnDate: new Date("2026-12-18T00:00:00.000Z"),
+    returnDate: new Date("2099-12-18T00:00:00.000Z"),
     travelerCount: 2,
     source: "Instagram",
     budget: "₹1–2 lakh",
@@ -222,7 +222,7 @@ test("public travel enquiry creates a lead and stores trip notes", async () => {
     notes: "Prefer houseboat one night",
   });
   assert.equal(contacts.rows[0]?.name, "Amit Patel");
-  assert.equal(enquiries.rows[0]?.title, "2026-12-12 - Honeymoon - 2 - Amit Patel");
+  assert.equal(enquiries.rows[0]?.title, "2099-12-12 - Honeymoon - 2 - Amit Patel");
   assert.match(String(enquiries.rows[0]?.notes), /Travelers: 2/);
   assert.match(String(enquiries.rows[0]?.notes), /Prefer houseboat one night/);
   assert.equal(enquiries.rows[0]?.source, "Instagram");

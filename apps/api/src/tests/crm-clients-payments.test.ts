@@ -75,8 +75,8 @@ test("client list filters bookings that overlap a from-to date range", async () 
   await events.model.create({
     id: "event-dec",
     title: "Wedding",
-    startsAt: new Date("2026-12-12T10:30:00.000Z"),
-    endsAt: new Date("2026-12-12T17:30:00.000Z"),
+    startsAt: new Date("2099-12-12T10:30:00.000Z"),
+    endsAt: new Date("2099-12-12T17:30:00.000Z"),
     contactId: inRange.contactId,
     enquiryId: null,
     isActive: 1,
@@ -84,15 +84,15 @@ test("client list filters bookings that overlap a from-to date range", async () 
   await events.model.create({
     id: "event-oct",
     title: "Lunch",
-    startsAt: new Date("2026-10-04T04:00:00.000Z"),
-    endsAt: new Date("2026-10-04T10:00:00.000Z"),
+    startsAt: new Date("2099-10-04T04:00:00.000Z"),
+    endsAt: new Date("2099-10-04T10:00:00.000Z"),
     contactId: outOfRange.contactId,
     enquiryId: null,
     isActive: 1,
   });
   const listed = await clientService.list({
-    from: new Date("2026-12-01T00:00:00.000Z"),
-    to: new Date("2026-12-31T23:59:59.999Z"),
+    from: new Date("2099-12-01T00:00:00.000Z"),
+    to: new Date("2099-12-31T23:59:59.999Z"),
   });
   assert.equal(listed.items.length, 1);
   assert.equal(listed.items[0]?.id, inRange.id);
@@ -107,16 +107,16 @@ test("client list includes current booking start and end dates", async () => {
   await events.model.create({
     id: "event-1",
     title: "Wedding",
-    startsAt: new Date("2026-12-12T10:30:00.000Z"),
-    endsAt: new Date("2026-12-12T17:30:00.000Z"),
+    startsAt: new Date("2099-12-12T10:30:00.000Z"),
+    endsAt: new Date("2099-12-12T17:30:00.000Z"),
     contactId: created.contactId,
     enquiryId: null,
     isActive: 1,
   });
   const listed = await clientService.list({ search: "Ada" });
   assert.equal(listed.items.length, 1);
-  assert.equal(listed.items[0]?.startsAt?.toISOString(), "2026-12-12T10:30:00.000Z");
-  assert.equal(listed.items[0]?.endsAt?.toISOString(), "2026-12-12T17:30:00.000Z");
+  assert.equal(listed.items[0]?.startsAt?.toISOString(), "2099-12-12T10:30:00.000Z");
+  assert.equal(listed.items[0]?.endsAt?.toISOString(), "2099-12-12T17:30:00.000Z");
 });
 
 test("a booking whose end has passed is not current and the client is no longer active", async () => {
@@ -164,7 +164,7 @@ test("payment create, amount must be positive, and soft-delete hides the row", a
     amount: 1500,
     mode: "UPI",
     status: "paid",
-    paidAt: new Date("2026-09-02T00:00:00.000Z"),
+    paidAt: new Date("2099-09-02T00:00:00.000Z"),
   });
   assert.equal(payment.amount, 1500);
   assert.equal(payment.type, "INCOME");
@@ -173,8 +173,8 @@ test("payment create, amount must be positive, and soft-delete hides the row", a
     referenceType: "client",
     referenceId: client.id,
     status: "paid",
-    from: new Date("2026-09-01T00:00:00.000Z"),
-    to: new Date("2026-09-30T00:00:00.000Z"),
+    from: new Date("2099-09-01T00:00:00.000Z"),
+    to: new Date("2099-09-30T00:00:00.000Z"),
   });
   assert.equal(listed.items.length, 1);
   await paymentService.remove("user-1", { id: payment.id });
@@ -222,8 +222,8 @@ test("a client payment can be tied to that client's booking", async () => {
   await events.model.create({
     id: "event-ada",
     title: "Wedding",
-    startsAt: new Date("2026-12-12T10:30:00.000Z"),
-    endsAt: new Date("2026-12-12T17:30:00.000Z"),
+    startsAt: new Date("2099-12-12T10:30:00.000Z"),
+    endsAt: new Date("2099-12-12T17:30:00.000Z"),
     contactId: client.contactId,
     enquiryId: null,
     isActive: 1,
@@ -235,7 +235,7 @@ test("a client payment can be tied to that client's booking", async () => {
     amount: 1000,
     mode: "UPI",
     status: "paid",
-    paidAt: new Date("2026-09-01T00:00:00.000Z"),
+    paidAt: new Date("2099-09-01T00:00:00.000Z"),
   });
   await paymentService.create("user-1", {
     referenceType: "client",
@@ -244,7 +244,7 @@ test("a client payment can be tied to that client's booking", async () => {
     amount: 500,
     mode: "CASH",
     status: "paid",
-    paidAt: new Date("2026-09-02T00:00:00.000Z"),
+    paidAt: new Date("2099-09-02T00:00:00.000Z"),
   });
   const listed = await paymentService.list({ bookingId: "event-ada" });
   assert.equal(listed.items.length, 2);
