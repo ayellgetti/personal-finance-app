@@ -2,14 +2,15 @@
 
 `docker-compose.yml` is the **local** stack: Vite on port 5173, source bind mounts, pgAdmin, Redis Insight, and localhost CORS. Do not use that file on a public host.
 
-AWS uses `docker-compose.prod.yml`. Nginx listens on port **80**, serves the built React app, and proxies `/api` (and `/health`) to the API container. Postgres, Redis, and the API are not published.
+AWS uses `docker-compose.prod.yml`. Nginx listens on port **80**, serves the built React app, and proxies `/api` (and `/health`) to the API container. Only nginx is public. Postgres, Redis, the API, pgAdmin, Redis Insight, and the per-app web ports are bound to `127.0.0.1` on the host.
 
 That file declares its own Compose project (`personal-finance-prod`), so its images, containers, and data volumes never collide with the local stack.
 
-Nginx serves only what the browser needs. Express also mounts `/docs`, `/docs.json`, and `/planner(.html)`; those are deliberately not proxied, so they return the SPA's not-found page. Reach Swagger through an SSH tunnel instead:
+Nginx serves only what the browser needs. Express also mounts `/docs`, `/docs.json`, and `/planner(.html)`; those are deliberately not proxied, so they return the SPA's not-found page. Reach Swagger, pgAdmin, and Redis Insight through an SSH tunnel instead:
 
 ```bash
-ssh -L 5001:localhost:5001 user@host   # then use docker exec / a temporary port publish
+ssh -L 5001:localhost:5001 -L 5050:localhost:5050 -L 5540:localhost:5540 user@host
+# Swagger http://localhost:5001/docs, pgAdmin http://localhost:5050, Redis Insight http://localhost:5540
 ```
 
 ## 1. EC2

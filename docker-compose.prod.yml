@@ -2,6 +2,8 @@
 # Run with: docker compose -p personal-finance-prod --env-file .env.prod -f docker-compose.prod.yml
 # Do not start this file while docker-compose.dev.yml holds ports 80/443.
 # See docs/AWS_DEPLOY.md.
+# Only nginx publishes public ports. Keep every other port bound to 127.0.0.1:
+# pgAdmin and Redis have no login, and Docker-published ports bypass ufw.
 
 x-api-healthcheck: &api-healthcheck
   test:
@@ -89,7 +91,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./containers/postgres/postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -124,7 +126,7 @@ services:
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
       PGADMIN_CONFIG_SERVER_MODE: "False"
     ports:
-      - "5050:80"
+      - "127.0.0.1:5050:80"
     volumes:
       - ./apps/api/servers.json:/pgadmin4/servers.json:ro
       - ./containers/postgres/pgadmin_data:/var/lib/pgadmin
@@ -138,7 +140,7 @@ services:
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - ./containers/redis/redis_data:/data
     healthcheck:
@@ -156,7 +158,7 @@ services:
       RI_REDIS_PORT: ${REDIS_PORT}
       RI_REDIS_ALIAS: docker-redis
     ports:
-      - "5540:5540"
+      - "127.0.0.1:5540:5540"
     volumes:
       - ./containers/redis/redisinsight_data:/data
     depends_on:
@@ -171,7 +173,7 @@ services:
     container_name: docker-api
     restart: unless-stopped
     ports:
-      - "5001:5001"
+      - "127.0.0.1:5001:5001"
     env_file:
       - ./.env.prod
     depends_on:
@@ -235,7 +237,7 @@ services:
     env_file:
       - ./.env.prod
     ports:
-      - "8081:80"
+      - "127.0.0.1:8081:80"
     depends_on:
       api:
         condition: service_healthy
@@ -255,7 +257,7 @@ services:
     container_name: docker-website
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1/"]
       interval: 10s
@@ -273,7 +275,7 @@ services:
     env_file:
       - ./.env.prod
     ports:
-      - "8082:80"
+      - "127.0.0.1:8082:80"
     depends_on:
       api:
         condition: service_healthy
@@ -288,7 +290,7 @@ services:
     env_file:
       - ./.env.prod
     ports:
-      - "8083:80"
+      - "127.0.0.1:8083:80"
     depends_on:
       api-travel:
         condition: service_healthy
@@ -302,7 +304,7 @@ services:
     env_file:
       - ./.env.prod
     ports:
-      - "8084:80"
+      - "127.0.0.1:8084:80"
     depends_on:
       api-banque:
         condition: service_healthy
@@ -317,7 +319,7 @@ services:
     env_file:
       - ./.env.prod
     ports:
-      - "8085:80"
+      - "127.0.0.1:8085:80"
     depends_on:
       api-banque:
         condition: service_healthy
@@ -332,7 +334,7 @@ services:
     env_file:
       - ./.env.prod
     ports:
-      - "8086:80"
+      - "127.0.0.1:8086:80"
     depends_on:
       api:
         condition: service_healthy

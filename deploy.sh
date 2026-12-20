@@ -284,7 +284,7 @@ port_listening() {
 # one, so only a foreign listener is a real conflict.
 own_web_publishes_port() {
   local port="$1" id
-  id="$(compose ps -q web 2>/dev/null || true)"
+  id="$(compose ps -q nginx 2>/dev/null || true)"
   [[ -n "${id}" ]] || return 1
   if docker inspect -f \
     '{{range $port, $bindings := .NetworkSettings.Ports}}{{range $bindings}}{{println .HostPort}}{{end}}{{end}}' \
