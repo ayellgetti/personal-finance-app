@@ -72,7 +72,11 @@ export class AuthService {
 
   async login(input: LoginBody): Promise<AuthResult> {
     const user = await this.users.findByEmail(input.email);
-    if (!user || !(await bcrypt.compare(input.password, user.password))) {
+    if (
+      !user ||
+      user.isActive !== 1 ||
+      !(await bcrypt.compare(input.password, user.password))
+    ) {
       throw new HttpError(401, "Invalid email or password");
     }
 
@@ -148,6 +152,9 @@ export class AuthService {
 
     await this.sessions.delete(payload.jti);
     const user = await this.users.getById(payload.id);
+    if (user.isActive !== 1) {
+      throw new HttpError(401, "Invalid or expired refresh token");
+    }
 
     return {
       ...(await this.issueTokenPair({ id: user.id, email: user.email })),

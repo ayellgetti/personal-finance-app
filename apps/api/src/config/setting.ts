@@ -1,4 +1,5 @@
 import { env } from "../env";
+import { OTP_TYPE } from "../modules/shared/otp/otp.request";
 
 export class Setting {
   readonly environment = env.NODE_ENV;
@@ -57,13 +58,14 @@ export class Setting {
     return this.environment === "production";
   }
 
-  /** Include the OTP digits in generate/resend JSON. Default on outside production;
-   *  also on when VITE_OTP_AUTO_VERIFY or OTP_EXPOSE_IN_RESPONSE is true. */
-  get exposeSignupOtpInResponse(): boolean {
+  /** Include the OTP digits in generate/resend JSON. Always outside production. In
+   *  production only for signup, and only when VITE_OTP_AUTO_VERIFY or
+   *  OTP_EXPOSE_IN_RESPONSE is true: any other code would hand over an account. */
+  exposeOtpInResponse(type: string): boolean {
+    if (!this.isProduction) return true;
     return (
-      !this.isProduction ||
-      env.OTP_EXPOSE_IN_RESPONSE === true ||
-      env.VITE_OTP_AUTO_VERIFY === true
+      type === OTP_TYPE.REGISTER &&
+      (env.OTP_EXPOSE_IN_RESPONSE === true || env.VITE_OTP_AUTO_VERIFY === true)
     );
   }
 }

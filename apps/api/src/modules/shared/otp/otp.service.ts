@@ -152,7 +152,7 @@ export class OtpService {
       delivered,
     };
 
-    if (setting.exposeSignupOtpInResponse) {
+    if (setting.exposeOtpInResponse(type)) {
       payload.otp = no;
     }
 
